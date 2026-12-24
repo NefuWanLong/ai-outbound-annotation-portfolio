@@ -17,7 +17,7 @@ import {
 
 const NAV = [
   { href: '/admin/data', label: '数据管理', Icon: IconImport },
-  { href: '/console/rules', label: '规则与Prompt配置', Icon: IconTag },
+  { href: '/console/rules', label: '规则管理', Icon: IconTag },
   { href: '/admin/ai-review', label: 'AI 预标注', Icon: IconRobot },
   { href: '/admin/tasks', label: '任务管理', Icon: IconClipboard },
   { href: '/admin/evalset', label: '评测集', Icon: IconBox },

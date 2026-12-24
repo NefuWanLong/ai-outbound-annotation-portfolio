@@ -5,10 +5,16 @@ import { promptDefinition, renderPrompt } from '@/lib/prompt-registry';
 import { assembleAnnotationPrompts } from '@/lib/annotation-prompt-assembly';
 import { loadCandidates, annotationRankingPayloads } from '@/lib/knowledge-preannotation';
 import { buildRequestPreview } from '@/lib/prompt-request-preview';
+import { isLocalMockMode, mockPromptSnapshot, mockRules } from '@/lib/mock-data';
 export const runtime='nodejs';
 export async function GET(request:Request) {
  const actor=sessionLdapFromRequest(request);
  if(!actor)return Response.json({error:'请登录'},{status:401});
+ if (isLocalMockMode()) {
+  const key = new URL(request.url).searchParams.get('key');
+  if (key) return Response.json({ history: [] });
+  return Response.json({ prompts: mockPromptSnapshot, canEdit: true });
+ }
  try {
   const member=await queryOne<{role:string}>(`SELECT role FROM ${TABLES.members} WHERE name=$1`,[actor]);
   const key=new URL(request.url).searchParams.get('key');
@@ -22,6 +28,32 @@ export async function GET(request:Request) {
 export async function POST(request:Request) {
  const actor=sessionLdapFromRequest(request);
  if(!actor)return Response.json({error:'请登录'},{status:401});
+ if (isLocalMockMode()) {
+  try {
+   const body=await request.json();
+   if(body.action==='full-preview') {
+    const snapshot=mockPromptSnapshot;
+    const rules=mockRules.filter(r=>r.aiEnabled).map(r=>({name:r.name,description:r.description,prompt:r.prompt}));
+    const render=(key:string,values:Record<string,string>={})=>renderPrompt(promptDefinition(key),snapshot.find(p=>p.key===key)?.content ?? promptDefinition(key).defaultContent,values);
+    return Response.json({ preview: buildRequestPreview(snapshot,rules,render,body.transcript || undefined) });
+   }
+   if(body.action==='preview') {
+    const def=promptDefinition(body.key);
+    const fragment=renderPrompt(def,String(body.content ?? ''),body.values ?? {});
+    return Response.json({ rendered: `仅 Prompt 片段预览（离线模拟，未调用模型）\n${fragment}`, example: true });
+   }
+   if(['save','default','rollback'].includes(body.action)) {
+    const item=mockPromptSnapshot.find(p=>p.key===body.key);
+    if(!item) return Response.json({error:'Prompt 不存在'},{status:404});
+    const def=promptDefinition(body.key);
+    const content=body.action==='default'?def.defaultContent:String(body.content ?? item.content);
+    renderPrompt(def,content,{});
+    item.content=content; item.version += 1; item.updated_by=actor; item.updated_at=new Date().toISOString();
+    return Response.json({key:item.key,version:item.version,content:item.content});
+   }
+   return Response.json({error:'无效操作'},{status:400});
+  } catch(e) { return Response.json({error:e instanceof Error?e.message:'离线处理失败'},{status:400}); }
+ }
  const member=await queryOne<{role:string}>(`SELECT role FROM ${TABLES.members} WHERE name=$1`,[actor]);
  if(member?.role!=='admin')return Response.json({error:'仅管理员可修改配置'},{status:403});
  try {

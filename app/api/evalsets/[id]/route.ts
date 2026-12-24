@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { queryOne, execute, TABLES } from '@/lib/db';
 import { queryEvalsetSamples, queryEvalsetTypeStats } from '@/lib/evalset';
 import type { Evalset } from '@/lib/types';
+import { isLocalMockMode, mockEvalsetSamples, mockEvalsets } from '@/lib/mock-data';
 
 export const runtime = 'nodejs';
 
@@ -33,6 +34,14 @@ export async function GET(
     const evalsetId = await parseId(id);
     if (evalsetId == null) {
       return NextResponse.json({ success: false, error: '无效的评测集 ID' }, { status: 400 });
+    }
+    if (isLocalMockMode()) {
+      const evalset = mockEvalsets.find((e) => e.id === evalsetId);
+      if (!evalset) return NextResponse.json({ success: false, error: '评测集不存在' }, { status: 404 });
+      const samples = mockEvalsetSamples.filter((s) => s.evalsetId === evalsetId);
+      const typeMap = new Map<string, { problemType: string; count: number; low: number; mid: number; high: number; category: string; subCategory: string }>();
+      for (const s of samples) { for (const p of s.problemTypes) { const old = typeMap.get(p) ?? { problemType: p, count: 0, low: 0, mid: 0, high: 0, category: s.category, subCategory: s.subCategory }; old.count++; if (s.severity === '高') old.high++; else if (s.severity === '中') old.mid++; else old.low++; typeMap.set(p, old); } }
+      return NextResponse.json({ success: true, evalset, samples, typeStats: [...typeMap.values()] });
     }
     const evalset = await getEvalset(evalsetId);
     if (!evalset) {

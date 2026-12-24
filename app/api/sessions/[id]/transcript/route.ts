@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { query, queryOne, TABLES } from '@/lib/db';
 import type { Turn } from '@/lib/types';
+import { isLocalMockMode, mockEvalsetTurns } from '@/lib/mock-data';
 
 export const runtime = 'nodejs';
 
@@ -15,6 +16,7 @@ export async function GET(
     if (Number.isNaN(sessionId)) {
       return NextResponse.json({ success: false, error: '无效的会话 ID' }, { status: 400 });
     }
+    if (isLocalMockMode()) return NextResponse.json({ success: true, turns: mockEvalsetTurns(sessionId), audio: null });
     const turns = await query<Turn & { id: number }>(
       `SELECT turn_index AS "turnIndex", role, text, flags, wait_ms AS "waitMs",
               start_sec AS "startSec"

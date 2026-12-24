@@ -66,10 +66,10 @@ export default function PromptWorkbench({rules,rulesDirty=false}:{rules?:React.R
  async function versions(){if(!item)return;try{const r=await fetch(`/api/prompt-configuration?key=${encodeURIComponent(item.key)}`);const data=await r.json();if(!r.ok)throw Error(data.error);setHistory(data.history);}catch(e){setMessage(String(e));}}
  const roleLabel=item?.role==='user'?'用户提示词':'系统提示词';
  return <section className="mb-8 w-full rounded-xl border border-zinc-200 bg-white p-4">
- <div className="flex flex-wrap items-baseline gap-x-3"><h2 className="text-lg font-semibold">规则与Prompt配置</h2><p className="text-sm text-zinc-500">完整预览独立展示各模型请求；下方流程节点用于编辑公共Prompt与规则。仅组装，不调用模型、不写入。</p></div>
+ <div className="flex flex-wrap items-baseline gap-x-3"><h2 className="text-lg font-semibold">规则与Prompt配置</h2><p className="text-sm text-zinc-500">规则定义问题类型与判定边界，Prompt 定义模型角色、输出协议和知识注入方式；完整预览独立展示各模型请求。</p></div>
  <section aria-label="完整Prompt预览" className="mt-4 rounded-xl border border-purple-200 p-4">
  <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-lg font-semibold">完整Prompt预览</h2><button disabled={previewBusy} onClick={()=>void refreshPreview()} className="rounded bg-purple-600 px-3 py-2 text-sm text-white disabled:opacity-50">{previewBusy?'正在组装…':'读取已保存配置并预览'}</button></div>
- <p className="mt-2 text-sm text-zinc-600">无需会话即可查看全部模型请求模板。仅使用已保存配置与启用规则，不含未保存草稿；0模型调用，不生成评分或知识引用。修改保存后请重新读取。</p>
+ <p className="mt-2 text-sm text-zinc-600">仅使用本地模拟的已保存配置与启用规则，不含未保存草稿；不会调用真实模型、不会写入 Rush。修改保存后请重新读取。</p>
  {(dirty||rulesDirty)&&<p className="mt-2 text-sm text-amber-700">有未保存修改，完整预览不会包含这些草稿。</p>}
  <details className="mt-3 rounded border p-3"><summary className="cursor-pointer text-sm">高级：已有会话 / 自定义对话</summary><label className="mt-2 block text-sm">会话ID（优先）<input aria-label="预览会话ID" value={sessionId} onChange={e=>{setSessionId(e.target.value);setFullPreview(null);}} className="ml-2 rounded border p-1"/></label><label className="mt-2 block text-sm">自定义对话<textarea aria-label="预览自定义对话" value={transcript} onChange={e=>{setTranscript(e.target.value);setFullPreview(null);}} className="mt-1 w-full rounded border p-2"/></label><p className="text-xs text-zinc-500">仅影响标注与评分请求；读取真实候选但不评分。提取和优化仍显示动态业务数据占位。</p></details>
  {previewError&&<p role="alert" className="mt-2 text-sm text-red-700">{previewError}</p>}

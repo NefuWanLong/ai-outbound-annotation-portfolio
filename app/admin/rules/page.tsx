@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import PromptWorkbench from './PromptWorkbench';
 import RulePromptHistory from './RulePromptHistory';
 import { EmptyHint, Toast } from '@/app/_components/ui';
 import { ConfirmDialog, type ConfirmOptions, type ConfirmState } from '@/app/components/ConfirmDialog';
@@ -662,9 +661,9 @@ function RulesInner({onDirtyChange}:{onDirtyChange:(dirty:boolean)=>void}) {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-zinc-900">标注规则配置</h1>
+          <h1 className="text-xl font-bold text-zinc-900">标注规则管理</h1>
           <p className="mt-1 text-sm text-zinc-500">
-            按「归类 → 二级分类」两层管理问题分类（{categoryCount} 个归类 / {tags.length} 条规则）；每条规则可配置专属 <span className="font-medium text-indigo-600">判断要点</span>，点「编辑判断要点」即可修改，供 AI 预标注使用。
+            按「归类 → 二级分类」两层管理问题分类（{categoryCount} 个归类 / {tags.length} 条规则）；每条规则可配置专属 <span className="font-medium text-indigo-600">判断要点</span>，供 AI 预标注与知识提取使用。
           </p>
         </div>
         <div className="flex gap-2">
@@ -1090,5 +1089,5 @@ function RulesInner({onDirtyChange}:{onDirtyChange:(dirty:boolean)=>void}) {
 
 export default function AdminRulesPage() {
   const [rulesDirty,setRulesDirty]=useState(false);
-  return <PromptWorkbench rules={<RulesInner onDirtyChange={setRulesDirty}/>} rulesDirty={rulesDirty}/>;
+  return <RulesInner onDirtyChange={setRulesDirty}/>;
 }

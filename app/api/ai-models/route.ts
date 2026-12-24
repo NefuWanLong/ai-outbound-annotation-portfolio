@@ -4,6 +4,7 @@ import { execute, TABLES } from '@/lib/db';
 import { getSavedModel, saveModel, resolveGateway } from '@/lib/ai-model';
 import { acquireGatewaySlot } from '@/lib/gateway-rate-limit';
 import { buildChildEnv } from '@/lib/agent-runtime/create-agent';
+import { isLocalMockMode, mockCurrentModel, mockModels } from '@/lib/mock-data';
 
 export const runtime = 'nodejs';
 export const maxDuration = 120;
@@ -21,6 +22,7 @@ async function gatewayOrThrow() {
 // ============ GET：可用模型列表 + 当前选中 ============
 
 export async function GET() {
+  if (isLocalMockMode()) return NextResponse.json({ success: true, models: mockModels, current: mockCurrentModel });
   try {
     const { baseUrl, apiKey } = await gatewayOrThrow();
     // 模型列表也打网关端点，占窗口名额（与模型调用共享 60s 限流窗口）
@@ -65,6 +67,12 @@ export async function GET() {
 // ============ PUT：保存选中的模型 ============
 
 export async function PUT(request: Request) {
+  if (isLocalMockMode()) {
+    const body = await request.json().catch(() => ({})) as { model?: string };
+    const model = (body.model ?? '').trim();
+    if (!model) return NextResponse.json({ success: false, error: '模型 ID 不能为空' }, { status: 400 });
+    return NextResponse.json({ success: true, model });
+  }
   try {
     const body = (await request.json()) as { model?: string };
     const model = (body.model ?? '').trim();
@@ -85,6 +93,10 @@ export async function PUT(request: Request) {
 // ============ POST：连通性测试（用指定或已保存的模型发一条最小请求） ============
 
 export async function POST(request: Request) {
+  if (isLocalMockMode()) {
+    const body = await request.json().catch(() => ({})) as { model?: string };
+    return NextResponse.json({ success: true, model: body.model ?? mockCurrentModel, reply: '正常', elapsedMs: 420 });
+  }
   try {
     const body = (await request.json().catch(() => ({}))) as { model?: string };
     const saved = await getSavedModel();

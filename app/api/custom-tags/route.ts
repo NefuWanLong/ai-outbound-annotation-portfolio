@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { sessionLdapFromRequest } from '@/lib/auth';
-import { isLocalMockMode } from '@/lib/mock-data';
+import { isLocalMockMode, mockRules } from '@/lib/mock-data';
 import type pg from 'pg';
 function transactionQueries(client:pg.PoolClient) {
  const query=async<T extends pg.QueryResultRow=pg.QueryResultRow>(sql:string,params:unknown[]=[]) => (await client.query<T>(sql,params)).rows;
@@ -18,8 +18,37 @@ async function ruleWrite(request:Request,run:(request:Request,client:pg.PoolClie
  } catch {await client.query('ROLLBACK');return NextResponse.json({success:false,error:'规则保存失败'},{status:500});}
  finally {client.release();}
 }
-export async function POST(request:Request){return ruleWrite(request,postRule);}
-export async function DELETE(request:Request){return ruleWrite(request,deleteRule);}
+export async function POST(request:Request){
+  if (isLocalMockMode()) {
+    const body = await request.json().catch(() => ({})) as Record<string, unknown>;
+    if (body.restoreDefaults) return NextResponse.json({ success: true, tags: mockRules, canEdit: true });
+    const name = String(body.name ?? '').trim();
+    if (!name) return NextResponse.json({ success: false, error: '规则名称不能为空' }, { status: 400 });
+    const existing = mockRules.find((r) => r.name === name);
+    if (existing) {
+      if (typeof body.newName === 'string' && body.newName.trim() && body.newName.trim() !== name) existing.name = body.newName.trim();
+      if (typeof body.description === 'string') existing.description = body.description.trim();
+      if (typeof body.category === 'string') existing.category = body.category.trim();
+      if (typeof body.subCategory === 'string') existing.subCategory = body.subCategory.trim();
+      if (typeof body.prompt === 'string') existing.prompt = body.prompt;
+      if (typeof body.aiEnabled === 'boolean') existing.aiEnabled = body.aiEnabled;
+      existing.version += 1;
+    } else {
+      mockRules.push({ id: Math.max(0, ...mockRules.map((r) => r.id)) + 1, name, description: String(body.description ?? ''), prompt: String(body.prompt ?? `判定要点：只依据对话事实判断“${name}”。`), aiEnabled: body.aiEnabled !== false, category: String(body.category ?? ''), subCategory: String(body.subCategory ?? ''), version: 1 });
+    }
+    return NextResponse.json({ success: true, tags: mockRules, canEdit: true });
+  }
+  return ruleWrite(request,postRule);
+}
+export async function DELETE(request:Request){
+  if (isLocalMockMode()) {
+    const name = new URL(request.url).searchParams.get('name');
+    const index = mockRules.findIndex((r) => r.name === name);
+    if (index >= 0) mockRules.splice(index, 1);
+    return NextResponse.json({ success: true, tags: mockRules, canEdit: true });
+  }
+  return ruleWrite(request,deleteRule);
+}
 async function requireAdmin(request:Request) {
  const actor=sessionLdapFromRequest(request);
  if(!actor)return NextResponse.json({success:false,error:'请登录'},{status:401});
@@ -49,11 +78,11 @@ const SELECT_COLS = `id, name, description, prompt, ai_enabled AS "aiEnabled",
 // GET: 规则（问题类型）列表，含层级、描述与 AI Prompt
 export async function GET(request:Request) {
   if(!sessionLdapFromRequest(request))return NextResponse.json({success:false,error:'请登录'},{status:401});
-  if (isLocalMockMode()) return NextResponse.json({ success: true, tags: [
-    { id: 6, name: '06｜家长提问后答非所问', description: '未回答用户当前问题', prompt: '直接回应用户问题', aiEnabled: true, category: '回答质量', subCategory: '答非所问', version: 3 },
-    { id: 13, name: '13｜无效方法重复/故障恢复不当', description: '重复无效方法或未恢复', prompt: '识别重复与故障恢复', aiEnabled: true, category: '交互质量', subCategory: '重复行为', version: 2 },
-    { id: 16, name: '16｜应暂停、转接或结束时仍继续推进', description: '应停止推进却继续营销', prompt: '识别暂停转接结束场景', aiEnabled: true, category: '流程合规', subCategory: '暂停转接', version: 2 },
-  ], canEdit: true });
+  if (isLocalMockMode()) {
+    const ruleId = new URL(request.url).searchParams.get('history');
+    if (ruleId) return NextResponse.json({ history: [] });
+    return NextResponse.json({ success: true, tags: mockRules, canEdit: true });
+  }
   try {
     const ruleId=new URL(request.url).searchParams.get('history');
     if(ruleId){if(!/^\d+$/.test(ruleId))return NextResponse.json({error:'无效规则ID'},{status:400});return NextResponse.json({history:await query('SELECT version,snapshot,action,created_by,created_at FROM vbe44tzkgsjg_rule_versions WHERE rule_id=$1 ORDER BY version DESC',[ruleId])});}
