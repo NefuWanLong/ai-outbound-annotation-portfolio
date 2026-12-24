@@ -1,0 +1,8 @@
+[build]
+  command = "pnpm run build"
+  publish = ".next"
+
+[build.environment]
+  LOCAL_AUTH_BYPASS = "1"
+  NEXT_TELEMETRY_DISABLED = "1"
+  NODE_VERSION = "20"
