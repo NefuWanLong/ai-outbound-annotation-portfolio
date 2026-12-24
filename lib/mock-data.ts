@@ -56,3 +56,29 @@ export const mockTasks = Array.from({ length: 12 }, (_, i) => ({
   status: i === 2 ? 'completed' : 'active', createdAt: `2026-12-${String(12 + (i % 10)).padStart(2, '0')}`,
   total: 48 - i * 2, done: 31 - i, rejected: i % 4, annotated: 38 - i, audited: 12 + (i % 5), unaudited: 6 + (i % 3),
 }));
+
+export const mockAiQueue = mockTasks.slice(0, 8).map((task, i) => ({
+  id: 1001 + i, taskId: task.id, sessionId: i + 1,
+  assignee: i % 3 === 0 ? 'wanlongbj' : '', status: i === 3 ? 'pending_review' : 'in_progress',
+  taskTitle: task.title, aiSuggested: 2 + (i % 4), aiAccepted: i % 3, aiPending: 1 + (i % 3),
+  aiRunAt: `2026-12-24 ${String(10 + i).padStart(2, '0')}:2${i}:00`,
+  sessionInfo: { userId: mockSessions[i].userId, callTime: mockSessions[i].callTime },
+}));
+
+export const mockAiStats = {
+  overview: {
+    totalSuggestions: 29, suggested: 8, accepted: 15, dismissed: 6, acceptRate: 15 / 21,
+    modified: 3, acceptedReviewed: 12, acceptedRejected: 3, reviewPassRate: 0.8,
+    aiInvolvedItems: 8, missedTurns: 4, humanOnlyTurns: 2, missedByReview: 2,
+    itemsWithAi: 8, itemsTotal: 12,
+  },
+  byRule: [
+    { rule: '06｜家长提问后答非所问', suggested: 10, accepted: 6, dismissed: 2, acceptRate: 0.75 },
+    { rule: '13｜无效方法重复/故障恢复不当', suggested: 8, accepted: 4, dismissed: 2, acceptRate: 0.667 },
+    { rule: '16｜应暂停、转接或结束时仍继续推进', suggested: 11, accepted: 5, dismissed: 2, acceptRate: 0.714 },
+  ],
+  byModel: [
+    { modelId: 'deepseek-v4.1-flash', total: 18, accepted: 10, dismissed: 4, suggested: 4, acceptRate: 0.714 },
+    { modelId: 'GLM-4.6', total: 11, accepted: 5, dismissed: 2, suggested: 4, acceptRate: 0.714 },
+  ],
+};

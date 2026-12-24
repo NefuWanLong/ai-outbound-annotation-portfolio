@@ -1,11 +1,13 @@
 import { NextResponse } from 'next/server';
 import { query, TABLES } from '@/lib/db';
+import { isLocalMockMode, mockAiQueue } from '@/lib/mock-data';
 
 export const runtime = 'nodejs';
 
 // GET /api/ai-queue：AI 预标注工作台的队列视图
 // 所有任务项 + AI 建议计数（suggested/accepted）+ 最近一次 AI 运行时间
 export async function GET() {
+  if (isLocalMockMode()) return NextResponse.json({ success: true, items: mockAiQueue });
   try {
     const rows = await query<{
       id: number;
