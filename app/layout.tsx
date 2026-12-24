@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import StaticApiShim from './_components/static-api-shim';
 
 export const metadata: Metadata = {
   title: '离线评测集标注平台',
@@ -20,6 +21,7 @@ export default function RootLayout({
   return (
     <html lang="zh-CN">
       <body>
+        <StaticApiShim />
         {children}
       </body>
     </html>
