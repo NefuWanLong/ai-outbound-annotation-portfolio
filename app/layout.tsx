@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import RumProvider from './components/RumProvider';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -21,7 +20,7 @@ export default function RootLayout({
   return (
     <html lang="zh-CN">
       <body>
-        <RumProvider />{children}
+        {children}
       </body>
     </html>
   );
