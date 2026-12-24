@@ -1,0 +1,5 @@
+{
+  "last_migration": "20261219000000_annotation_execution_lifecycle.sql",
+  "last_sync_date": "2026-12-15",
+  "full_schema_hash": "sha256:1264eb98e2da335b6863fd0ec5ac007921a60104cd7f22152b1e498ea0ccb4bc"
+}

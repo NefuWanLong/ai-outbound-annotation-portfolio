@@ -1,0 +1,14 @@
+[
+  {
+    "before": {
+      "table": "vbe44tzkgsjg_knowledge_extractions",
+      "count": "1",
+      "hash": "d541d35841c8103f9e028da4b5c975db"
+    },
+    "after": {
+      "table": "vbe44tzkgsjg_knowledge_extractions",
+      "count": "1",
+      "hash": "5955719d544e049f01133581fb496645"
+    }
+  }
+]

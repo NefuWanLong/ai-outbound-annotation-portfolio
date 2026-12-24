@@ -1,0 +1,58 @@
+{
+  "name": "离线评测集标注工具",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "NODE_ENV=development next dev --webpack -p 8000",
+    "build": "pnpm run db:verify-files && next build --webpack && tsx scripts/package-user-prompt-migration.ts",
+    "start": "next start -p 8000",
+    "lint": "next lint",
+    "tests": "tsx --test scripts/*.test.ts",
+    "db:init": "tsx --env-file-if-exists=.env.local scripts/init-db.ts init",
+    "db:register": "tsx scripts/verify-schema.ts --register",
+    "db:verify-files": "tsx scripts/verify-schema.ts",
+    "db:check": "tsx --env-file-if-exists=.env.local scripts/init-db.ts check",
+    "db:migrate": "tsx --env-file-if-exists=.env.local scripts/init-db.ts migrate",
+    "db:migrate:production": "tsx scripts/init-db.ts release",
+    "db:check-production": "tsx scripts/check-publish-database.ts",
+    "publish": "node scripts/publish.js"
+  },
+  "dependencies": {
+    "@ai-sdk/react": "^4.0.167",
+    "@anthropic-ai/claude-agent-sdk": "^0.3.333",
+    "@octopus-sdk/browser-rum": "latest",
+    "@supabase/supabase-js": "^2.78.0",
+    "@tailwindcss/postcss": "^4.1.18",
+    "ai": "^7.0.163",
+    "ai-sdk-provider-claude-code": "^4.4.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "dotenv": "^16.4.7",
+    "lucide-react": "^0.548.0",
+    "next": "^16.2.0",
+    "pg": "^8.16.3",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "tailwind-merge": "^3.4.0",
+    "undici": "^7.16.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@types/node": "^20.14.0",
+    "@types/pg": "^8.15.6",
+    "@types/react": "^19.2.3",
+    "@types/react-dom": "^19.2.3",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "^14.2.33",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^4.1.18",
+    "tsx": "^4.20.6",
+    "typescript": "^5.5.3"
+  },
+  "optionalDependencies": {
+    "@esbuild/darwin-arm64": "^0.21.5",
+    "@esbuild/darwin-x64": "^0.21.5",
+    "@esbuild/linux-x64": "^0.21.5"
+  }
+}

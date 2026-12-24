@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-14T11:01:38.467Z",
+  "db": {
+    "aiLabelsSelect": "ok",
+    "auditSelect": {
+      "code": "42P01",
+      "message": "relation \"vbe44tzkgsjg_knowledge_annotation_requests\" does not exist"
+    }
+  },
+  "http": {
+    "getStatus": 500,
+    "getBody": "{\"success\":false,\"error\":\"relation \\\"vbe44tzkgsjg_knowledge_annotation_requests\\\" does not exist\"}",
+    "pageStatus": 200,
+    "pageLocation": null
+  }
+}

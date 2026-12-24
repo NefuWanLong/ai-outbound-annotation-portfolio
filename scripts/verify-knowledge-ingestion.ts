@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {config} from 'dotenv';
+import {Client} from 'pg';
+import {createSessionToken,SESSION_COOKIE} from '../lib/auth';
+config({path:'.env.local',override:true,quiet:true});
+async function main(){const c=new Client({connectionString:process.env.USER_POSTGRESQL_URL,ssl:{rejectUnauthorized:false}});await c.connect();try{
+const admin=(await c.query("SELECT name FROM vbe44tzkgsjg_members WHERE role='admin' LIMIT 1")).rows[0].name;
+const rec=(await c.query("SELECT id,status,jsonb_array_length(result) items FROM vbe44tzkgsjg_knowledge_extractions WHERE task_id=8 ORDER BY created_at DESC LIMIT 1")).rows[0];console.log('LOCAL_HTTP_TASK8',rec);
+const hashes=async()=>{const out:Record<string,string>={};for(const t of ['knowledge_entries','labels','label_reviews','evalsets','evalset_items','custom_tags']){const where=t==='knowledge_entries'?' WHERE NOT x.ai_owned':'';out[t]=(await c.query(`SELECT md5(COALESCE(string_agg(j::text,'' ORDER BY j::text),'')) hash FROM (SELECT to_jsonb(x) j FROM vbe44tzkgsjg_${t} x${where}) q`)).rows[0].hash;}out.extraction=(await c.query('SELECT md5((jsonb_build_array(id,input_hash,result))::text) hash FROM vbe44tzkgsjg_knowledge_extractions WHERE id=$1',[rec.id])).rows[0].hash;return out;};const before=await hashes();console.log('BEFORE_HASHES',before);
+const countBefore=Number((await c.query('SELECT count(*) FROM vbe44tzkgsjg_knowledge_entries')).rows[0].count);assert.equal(Number((await c.query('SELECT count(*) FROM vbe44tzkgsjg_knowledge_entries WHERE NOT ai_owned')).rows[0].count),2);
+const response=await fetch('http://localhost:8000/api/tasks/8/knowledge-extraction',{method:'POST',headers:{'content-type':'application/json',cookie:`${SESSION_COOKIE}=${createSessionToken(admin)}`},body:JSON.stringify({action:'ingest',id:rec.id})});const first=await response.json();assert.equal(response.status,200);console.log('HTTP',response.status,first.results);
+const replay=await fetch('http://localhost:8000/api/tasks/8/knowledge-extraction',{method:'POST',headers:{'content-type':'application/json',cookie:`${SESSION_COOKIE}=${createSessionToken(admin)}`},body:JSON.stringify({action:'retry',id:rec.id})});const second=await replay.json();assert.equal(replay.status,200);assert.deepEqual(second.results,first.results);console.log('REPLAY_HTTP',replay.status,'same persisted results');
+const after=await hashes();assert.deepEqual(after,before);assert.equal(before.knowledge_entries,'f0266d4f08ca4d80cf377f885b5c3679');assert.equal(before.extraction,'3852857bd5adb79b8f9adfa50e74ab9c');console.log('HASH_PROTECTION_OK',after);const countAfter=Number((await c.query('SELECT count(*) FROM vbe44tzkgsjg_knowledge_entries')).rows[0].count);assert.equal(countAfter,countBefore);assert.equal(countAfter,4);console.log('KNOWLEDGE_COUNT_UNCHANGED',countBefore,countAfter);const triggers=(await c.query("SELECT tgname FROM pg_trigger WHERE tgrelid='vbe44tzkgsjg_knowledge_entries'::regclass AND NOT tgisinternal")).rows;assert.ok(triggers.some(t=>t.tgname==='knowledge_guard'));console.log('DB_TRIGGERS_CHECKED',triggers);
+const page=await fetch('http://localhost:8000/console/knowledge',{headers:{cookie:`${SESSION_COOKIE}=${createSessionToken(admin)}`}});console.log('CONSOLE_HTTP',page.status);
+}finally{await c.end();}}
+main().catch(e=>{console.error(e.message);process.exitCode=1;});

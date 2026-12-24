@@ -1,0 +1,54 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {savePrompt,loadPromptSnapshot,PromptConflict} from '../lib/prompt-configuration';
+import {promptDefinition} from '../lib/prompt-registry';
+import {POST,GET} from '../app/api/prompt-configuration/route';
+import {createSessionToken} from '../lib/auth';
+import {POST as saveRule,GET as getRules} from '../app/api/custom-tags/route';
+const {PGlite}=require('@electric-sql/pglite');
+test('real offline Postgres migration, immutable history, CAS, restore, rollback and route authorization',async()=>{
+ const db=new PGlite();
+ await db.exec("CREATE ROLE anon; CREATE ROLE authenticated; CREATE TABLE vbe44tzkgsjg_custom_tags(id serial PRIMARY KEY,name text UNIQUE,prompt text,description text DEFAULT '',ai_enabled boolean DEFAULT false,category text DEFAULT '',sub_category text DEFAULT ''); CREATE TABLE vbe44tzkgsjg_members(name text,role text); INSERT INTO vbe44tzkgsjg_members VALUES('admin-fixture','admin'),('reader-fixture','reader');");
+ await db.exec(readFileSync(new URL('../supabase/migrations/20261218000000_prompt_configuration.sql',import.meta.url),'utf8'));
+ const client={query:(sql:string,args:unknown[]=[])=>db.query(sql,args),release:()=>{}};
+ global.__evalPgPool={...client,connect:async()=>client} as any;
+ process.env.AUTH_SECRET='offline-fixture-signing-key';
+ try {
+  const request=(actor?:string,body?:unknown)=>new Request('http://offline.invalid/api/prompt-configuration',{method:body?'POST':'GET',headers:{...(actor?{cookie:`eval_anno_session=${createSessionToken(actor)}`} :{}),'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});
+  assert.equal((await GET(request())).status,401);
+  assert.equal((await POST(request('reader-fixture',{key:'annotation.base',action:'save',version:0,content:'new'}))).status,403);
+  const key='annotation.base';
+  await savePrompt({key,version:0,action:'save',content:'changed fixture'},'admin-fixture');
+  assert.equal((await loadPromptSnapshot()).find(p=>p.key===key)!.content,'changed fixture');
+  await assert.rejects(savePrompt({key,version:0,action:'save',content:'stale'},'other'),PromptConflict);
+  await savePrompt({key,version:1,action:'default'},'admin-fixture');
+  assert.equal((await loadPromptSnapshot()).find(p=>p.key===key)!.content,promptDefinition(key).defaultContent);
+  await savePrompt({key,version:2,action:'rollback',targetVersion:1},'admin-fixture');
+  const rows=await db.query('SELECT * FROM vbe44tzkgsjg_prompt_versions ORDER BY version');
+  assert.equal(rows.rows.length,3);assert.deepEqual(rows.rows.map((r:any)=>r.action),['save','default','rollback']);
+  assert.ok(rows.rows.every((r:any)=>r.created_by==='admin-fixture'));
+  await assert.rejects(db.query("UPDATE vbe44tzkgsjg_prompt_versions SET content='tampered'"),/immutable/);
+  await assert.rejects(db.query('DELETE FROM vbe44tzkgsjg_prompt_versions'),/immutable/);
+  assert.equal((await POST(request('admin-fixture',{key:'annotation.user',version:0,action:'save',content:'missing transcript'}))).status,400);
+  assert.equal((await POST(request('admin-fixture',{key,version:0,action:'save',content:'stale'}))).status,409);
+  assert.equal((await POST(request('admin-fixture',{key,version:3,action:'save',content:'trusted',created_by:'forged'}))).status,200);
+  // PGlite has one connection; serialize checked-out transactions like a size-one pg pool.
+  let tail=Promise.resolve();
+  global.__evalPgPool={...client,connect:async()=>{const previous=tail;let unlock!:()=>void;tail=new Promise<void>(r=>{unlock=r;});await previous;return {...client,release:unlock};}} as any;
+  const race=await Promise.allSettled([savePrompt({key,version:4,action:'save',content:'race-a'},'admin-fixture'),savePrompt({key,version:4,action:'save',content:'race-b'},'admin-fixture')]);
+  assert.equal(race.filter(r=>r.status==='fulfilled').length,1);assert.equal(race.filter(r=>r.status==='rejected'&&r.reason instanceof PromptConflict).length,1);
+  global.__evalPgPool={...client,connect:async()=>client} as any;
+  const head=await db.query('SELECT updated_by FROM vbe44tzkgsjg_prompt_heads WHERE key=$1',[key]);assert.equal(head.rows[0].updated_by,'admin-fixture');
+  await db.exec("BEGIN; SELECT set_config('app.prompt_actor','admin-fixture',true); INSERT INTO vbe44tzkgsjg_custom_tags(name,prompt) VALUES('rule','original'); UPDATE vbe44tzkgsjg_custom_tags SET prompt='changed' WHERE id=1; COMMIT;");
+  const rules=await db.query('SELECT * FROM vbe44tzkgsjg_rule_versions ORDER BY version');assert.equal(rules.rows.length,2);assert.equal(rules.rows[0].snapshot.prompt,'original');
+  await assert.rejects(db.exec("UPDATE vbe44tzkgsjg_custom_tags SET prompt='untrusted'"),/Trusted rule actor required/);
+  assert.equal((await saveRule(request('reader-fixture',{name:'rule',version:2,prompt:'forbidden'}))).status,403);
+  const updated=await saveRule(request('admin-fixture',{name:'rule',version:2,prompt:'API_NEW'}));assert.equal(updated.status,200);
+  assert.equal((await updated.json()).tags[0].version,3);
+  assert.equal((await saveRule(request('admin-fixture',{name:'rule',version:2,prompt:'STALE'}))).status,409);
+  assert.equal((await saveRule(request('admin-fixture',{name:'rule',version:3,rollbackVersion:1}))).status,200);
+  const history=await getRules(new Request('http://offline.invalid/api/custom-tags?history=1',{headers:{cookie:`eval_anno_session=${createSessionToken('admin-fixture')}`}}));
+  const revisions=(await history.json()).history;assert.equal(revisions.length,4);assert.equal(revisions[0].snapshot.prompt,'original');assert.ok(revisions.every((r:any)=>r.created_by==='admin-fixture'));
+ } finally {delete global.__evalPgPool;await db.close();}
+});

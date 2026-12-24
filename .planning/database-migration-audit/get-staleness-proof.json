@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-14T11:31:00.404Z",
+  "getStatus": 200,
+  "totalRequests": 96,
+  "states": {
+    "preparing": 72,
+    "completed": 24
+  },
+  "staleCount": 0,
+  "staleFailureStages": []
+}

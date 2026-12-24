@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-14T11:17:02.190Z",
+  "humanLabelsOn773": 0,
+  "preannotationPOST": {
+    "status": 504
+  },
+  "auditRowsBefore": 24,
+  "auditRowsAfter": 48,
+  "auditRowsCreated": 24,
+  "auditStates773": [
+    {
+      "state": "preparing",
+      "count": 48
+    }
+  ],
+  "queryableFailureStages": [],
+  "postGet": {
+    "status": 200,
+    "aiLabels": 2,
+    "knowledgeRequests": 48
+  },
+  "knowledgeReviewDetail": {
+    "status": 200,
+    "success": true,
+    "total": 0,
+    "rowsKey": "types:0,samples:0"
+  },
+  "knowledgeRefine": {
+    "status": 200,
+    "hasRecord": true
+  }
+}

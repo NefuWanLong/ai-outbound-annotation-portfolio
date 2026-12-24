@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-14T11:26:36.433Z",
+  "preannotationPOST": {
+    "status": 504,
+    "elapsedSec": 180
+  },
+  "auditRowsCreated": 24,
+  "recentAuditStates": [
+    {
+      "state": "preparing",
+      "failure_stage": null,
+      "count": 72
+    }
+  ],
+  "finalGET": {
+    "status": 200,
+    "aiLabels": 2,
+    "knowledgeRequests": 96
+  }
+}

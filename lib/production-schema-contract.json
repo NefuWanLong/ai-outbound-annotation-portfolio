@@ -1,0 +1,3015 @@
+{
+ "productionHost": "cp-ritzy-tide-c058b5ec.pg7.aidap-global.cn-beijing.volces.com",
+ "triggers": [
+  {
+   "table_name": "vbe44tzkgsjg_ai_labels",
+   "tgname": "vbe44tzkgsjg_ai_snapshot_feedback_trigger",
+   "definition": "CREATE TRIGGER vbe44tzkgsjg_ai_snapshot_feedback_trigger AFTER UPDATE ON public.vbe44tzkgsjg_ai_labels FOR EACH ROW EXECUTE FUNCTION vbe44tzkgsjg_ai_snapshot_feedback()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_custom_tags",
+   "tgname": "vbe44tzkgsjg_rule_audit_guard",
+   "definition": "CREATE TRIGGER vbe44tzkgsjg_rule_audit_guard AFTER INSERT OR DELETE OR UPDATE ON public.vbe44tzkgsjg_custom_tags FOR EACH ROW EXECUTE FUNCTION vbe44tzkgsjg_rule_audit()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_entries",
+   "tgname": "knowledge_guard",
+   "definition": "CREATE TRIGGER knowledge_guard BEFORE DELETE OR UPDATE ON public.vbe44tzkgsjg_knowledge_entries FOR EACH ROW EXECUTE FUNCTION vbe44tzkgsjg_knowledge_guard()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "tgname": "vbe44tzkgsjg_ai_human_snapshot_trigger",
+   "definition": "CREATE TRIGGER vbe44tzkgsjg_ai_human_snapshot_trigger AFTER INSERT OR DELETE OR UPDATE ON public.vbe44tzkgsjg_labels FOR EACH ROW EXECUTE FUNCTION vbe44tzkgsjg_ai_human_snapshot()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_versions",
+   "tgname": "vbe44tzkgsjg_prompt_history_guard",
+   "definition": "CREATE TRIGGER vbe44tzkgsjg_prompt_history_guard BEFORE DELETE OR UPDATE ON public.vbe44tzkgsjg_prompt_versions FOR EACH ROW EXECUTE FUNCTION vbe44tzkgsjg_prompt_history_immutable()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_rule_versions",
+   "tgname": "vbe44tzkgsjg_rule_history_guard",
+   "definition": "CREATE TRIGGER vbe44tzkgsjg_rule_history_guard BEFORE DELETE OR UPDATE ON public.vbe44tzkgsjg_rule_versions FOR EACH ROW EXECUTE FUNCTION vbe44tzkgsjg_prompt_history_immutable()"
+  }
+ ],
+ "tables": [
+  "vbe44tzkgsjg_members",
+  "vbe44tzkgsjg_tasks",
+  "vbe44tzkgsjg_task_items",
+  "vbe44tzkgsjg_sessions",
+  "vbe44tzkgsjg_turns",
+  "vbe44tzkgsjg_custom_tags",
+  "vbe44tzkgsjg_settings",
+  "vbe44tzkgsjg_ai_labels",
+  "vbe44tzkgsjg_labels",
+  "vbe44tzkgsjg_label_reviews",
+  "vbe44tzkgsjg_ai_suggestion_snapshots",
+  "vbe44tzkgsjg_ai_batch_cases",
+  "vbe44tzkgsjg_review_prompt_suggestions",
+  "vbe44tzkgsjg_knowledge_annotation_requests",
+  "vbe44tzkgsjg_knowledge_entries",
+  "vbe44tzkgsjg_ai_batches",
+  "vbe44tzkgsjg_ai_batch_human_turns",
+  "vbe44tzkgsjg_ai_case_context",
+  "vbe44tzkgsjg_knowledge_extractions",
+  "vbe44tzkgsjg_knowledge_sources",
+  "vbe44tzkgsjg_knowledge_revisions",
+  "vbe44tzkgsjg_knowledge_processing",
+  "vbe44tzkgsjg_prompt_optimizations",
+  "vbe44tzkgsjg_evalsets",
+  "vbe44tzkgsjg_evalset_items",
+  "vbe44tzkgsjg_prompt_heads",
+  "vbe44tzkgsjg_prompt_versions",
+  "vbe44tzkgsjg_rule_versions"
+ ],
+ "columns": [
+  {
+   "table_name": "vbe44tzkgsjg_ai_batch_cases",
+   "column_name": "id",
+   "data_type": "bigint",
+   "udt_name": "int8",
+   "is_nullable": "NO",
+   "column_default": "nextval('vbe44tzkgsjg_ai_batch_cases_id_seq'::regclass)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_batch_cases",
+   "column_name": "batch_id",
+   "data_type": "uuid",
+   "udt_name": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_batch_cases",
+   "column_name": "task_item_id",
+   "data_type": "bigint",
+   "udt_name": "int8",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_batch_cases",
+   "column_name": "state",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "'pending'::text"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_batch_cases",
+   "column_name": "error",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_batch_cases",
+   "column_name": "started_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_batch_cases",
+   "column_name": "finished_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_batch_cases",
+   "column_name": "deadline",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "(now() + '00:15:00'::interval)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_batch_human_turns",
+   "column_name": "run_id",
+   "data_type": "bigint",
+   "udt_name": "int8",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_batch_human_turns",
+   "column_name": "turn_index",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_batch_human_turns",
+   "column_name": "missed",
+   "data_type": "boolean",
+   "udt_name": "bool",
+   "is_nullable": "NO",
+   "column_default": "false"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_batches",
+   "column_name": "id",
+   "data_type": "uuid",
+   "udt_name": "uuid",
+   "is_nullable": "NO",
+   "column_default": "gen_random_uuid()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_batches",
+   "column_name": "request_key",
+   "data_type": "uuid",
+   "udt_name": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_batches",
+   "column_name": "actor",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_batches",
+   "column_name": "source",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_batches",
+   "column_name": "task_id",
+   "data_type": "bigint",
+   "udt_name": "int8",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_batches",
+   "column_name": "model_id",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_batches",
+   "column_name": "regenerate",
+   "data_type": "boolean",
+   "udt_name": "bool",
+   "is_nullable": "NO",
+   "column_default": "false"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_batches",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_case_context",
+   "column_name": "task_item_id",
+   "data_type": "bigint",
+   "udt_name": "int8",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_case_context",
+   "column_name": "run_id",
+   "data_type": "bigint",
+   "udt_name": "int8",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_labels",
+   "column_name": "id",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": "nextval('vbe44tzkgsjg_ai_labels_id_seq'::regclass)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_labels",
+   "column_name": "task_item_id",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_labels",
+   "column_name": "session_id",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_labels",
+   "column_name": "turn_index",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_labels",
+   "column_name": "speaker",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "'assistant'::text"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_labels",
+   "column_name": "problem_types",
+   "data_type": "ARRAY",
+   "udt_name": "_text",
+   "is_nullable": "NO",
+   "column_default": "'{}'::text[]"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_labels",
+   "column_name": "severity",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "'中'::text"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_labels",
+   "column_name": "comment",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_labels",
+   "column_name": "model_id",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_labels",
+   "column_name": "status",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "'suggested'::text"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_labels",
+   "column_name": "reviewed_by",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_labels",
+   "column_name": "reviewed_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_labels",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_labels",
+   "column_name": "snapshot_id",
+   "data_type": "bigint",
+   "udt_name": "int8",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_suggestion_snapshots",
+   "column_name": "id",
+   "data_type": "bigint",
+   "udt_name": "int8",
+   "is_nullable": "NO",
+   "column_default": "nextval('vbe44tzkgsjg_ai_suggestion_snapshots_id_seq'::regclass)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_suggestion_snapshots",
+   "column_name": "run_id",
+   "data_type": "bigint",
+   "udt_name": "int8",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_suggestion_snapshots",
+   "column_name": "task_item_id",
+   "data_type": "bigint",
+   "udt_name": "int8",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_suggestion_snapshots",
+   "column_name": "turn_index",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_suggestion_snapshots",
+   "column_name": "problem_types",
+   "data_type": "jsonb",
+   "udt_name": "jsonb",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_suggestion_snapshots",
+   "column_name": "severity",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_suggestion_snapshots",
+   "column_name": "comment",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_suggestion_snapshots",
+   "column_name": "model_id",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_suggestion_snapshots",
+   "column_name": "status",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "'suggested'::text"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_suggestion_snapshots",
+   "column_name": "reviewed_by",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_suggestion_snapshots",
+   "column_name": "reviewed_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_suggestion_snapshots",
+   "column_name": "review_decision",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_suggestion_snapshots",
+   "column_name": "review_actor",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_suggestion_snapshots",
+   "column_name": "review_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_custom_tags",
+   "column_name": "id",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": "nextval('vbe44tzkgsjg_custom_tags_id_seq'::regclass)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_custom_tags",
+   "column_name": "name",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_custom_tags",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_custom_tags",
+   "column_name": "description",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "''::text"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_custom_tags",
+   "column_name": "prompt",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "''::text"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_custom_tags",
+   "column_name": "ai_enabled",
+   "data_type": "boolean",
+   "udt_name": "bool",
+   "is_nullable": "NO",
+   "column_default": "true"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_custom_tags",
+   "column_name": "category",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "''::text"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_custom_tags",
+   "column_name": "sub_category",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "''::text"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_evalset_items",
+   "column_name": "id",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": "nextval('vbe44tzkgsjg_evalset_items_id_seq'::regclass)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_evalset_items",
+   "column_name": "evalset_id",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_evalset_items",
+   "column_name": "task_item_id",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_evalset_items",
+   "column_name": "turn_index",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_evalset_items",
+   "column_name": "added_by",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_evalset_items",
+   "column_name": "added_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_evalsets",
+   "column_name": "id",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": "nextval('vbe44tzkgsjg_evalsets_id_seq'::regclass)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_evalsets",
+   "column_name": "name",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_evalsets",
+   "column_name": "description",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "''::text"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_evalsets",
+   "column_name": "created_by",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_evalsets",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_annotation_requests",
+   "column_name": "id",
+   "data_type": "uuid",
+   "udt_name": "uuid",
+   "is_nullable": "NO",
+   "column_default": "gen_random_uuid()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_annotation_requests",
+   "column_name": "request_id",
+   "data_type": "uuid",
+   "udt_name": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_annotation_requests",
+   "column_name": "run_id",
+   "data_type": "bigint",
+   "udt_name": "int8",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_annotation_requests",
+   "column_name": "task_item_id",
+   "data_type": "bigint",
+   "udt_name": "int8",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_annotation_requests",
+   "column_name": "session_id",
+   "data_type": "bigint",
+   "udt_name": "int8",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_annotation_requests",
+   "column_name": "rule_name",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_annotation_requests",
+   "column_name": "model_id",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_annotation_requests",
+   "column_name": "state",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_annotation_requests",
+   "column_name": "failure_stage",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_annotation_requests",
+   "column_name": "references_snapshot",
+   "data_type": "jsonb",
+   "udt_name": "jsonb",
+   "is_nullable": "NO",
+   "column_default": "'[]'::jsonb"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_annotation_requests",
+   "column_name": "empty_reason",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_annotation_requests",
+   "column_name": "module_snapshot",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "''::text"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_annotation_requests",
+   "column_name": "request_hash",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_annotation_requests",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_annotation_requests",
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_annotation_requests",
+   "column_name": "execution_deadline",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_entries",
+   "column_name": "id",
+   "data_type": "bigint",
+   "udt_name": "int8",
+   "is_nullable": "NO",
+   "column_default": "nextval('vbe44tzkgsjg_knowledge_entries_id_seq'::regclass)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_entries",
+   "column_name": "question",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_entries",
+   "column_name": "answer",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_entries",
+   "column_name": "tags",
+   "data_type": "ARRAY",
+   "udt_name": "_text",
+   "is_nullable": "NO",
+   "column_default": "'{}'::text[]"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_entries",
+   "column_name": "enabled",
+   "data_type": "boolean",
+   "udt_name": "bool",
+   "is_nullable": "NO",
+   "column_default": "true"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_entries",
+   "column_name": "created_by",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "''::text"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_entries",
+   "column_name": "updated_by",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "''::text"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_entries",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_entries",
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_entries",
+   "column_name": "case_type",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "'positive'::text"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_entries",
+   "column_name": "rule_names",
+   "data_type": "ARRAY",
+   "udt_name": "_text",
+   "is_nullable": "NO",
+   "column_default": "'{}'::text[]"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_entries",
+   "column_name": "error_reason",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "''::text"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_entries",
+   "column_name": "correct_answer",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "''::text"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_entries",
+   "column_name": "history",
+   "data_type": "jsonb",
+   "udt_name": "jsonb",
+   "is_nullable": "NO",
+   "column_default": "'[]'::jsonb"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_entries",
+   "column_name": "ai_owned",
+   "data_type": "boolean",
+   "udt_name": "bool",
+   "is_nullable": "NO",
+   "column_default": "false"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_entries",
+   "column_name": "human_protected",
+   "data_type": "boolean",
+   "udt_name": "bool",
+   "is_nullable": "NO",
+   "column_default": "true"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_entries",
+   "column_name": "revision",
+   "data_type": "bigint",
+   "udt_name": "int8",
+   "is_nullable": "NO",
+   "column_default": "1"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_extractions",
+   "column_name": "id",
+   "data_type": "uuid",
+   "udt_name": "uuid",
+   "is_nullable": "NO",
+   "column_default": "gen_random_uuid()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_extractions",
+   "column_name": "task_id",
+   "data_type": "bigint",
+   "udt_name": "int8",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_extractions",
+   "column_name": "input_hash",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_extractions",
+   "column_name": "version",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_extractions",
+   "column_name": "model",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_extractions",
+   "column_name": "snapshot",
+   "data_type": "jsonb",
+   "udt_name": "jsonb",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_extractions",
+   "column_name": "batches",
+   "data_type": "jsonb",
+   "udt_name": "jsonb",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_extractions",
+   "column_name": "partials",
+   "data_type": "jsonb",
+   "udt_name": "jsonb",
+   "is_nullable": "NO",
+   "column_default": "'[]'::jsonb"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_extractions",
+   "column_name": "result",
+   "data_type": "jsonb",
+   "udt_name": "jsonb",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_extractions",
+   "column_name": "status",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "'pending'::text"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_extractions",
+   "column_name": "error",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_extractions",
+   "column_name": "lease_token",
+   "data_type": "uuid",
+   "udt_name": "uuid",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_extractions",
+   "column_name": "lease_until",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_extractions",
+   "column_name": "created_by",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_extractions",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_extractions",
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_extractions",
+   "column_name": "ingestion_status",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "'pending'::text"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_extractions",
+   "column_name": "ingestion_error",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_extractions",
+   "column_name": "ingestion_results",
+   "data_type": "jsonb",
+   "udt_name": "jsonb",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_processing",
+   "column_name": "extraction_id",
+   "data_type": "uuid",
+   "udt_name": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_processing",
+   "column_name": "item_index",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_processing",
+   "column_name": "outcome",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_processing",
+   "column_name": "entry_id",
+   "data_type": "bigint",
+   "udt_name": "int8",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_processing",
+   "column_name": "detail",
+   "data_type": "jsonb",
+   "udt_name": "jsonb",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_processing",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_revisions",
+   "column_name": "id",
+   "data_type": "bigint",
+   "udt_name": "int8",
+   "is_nullable": "NO",
+   "column_default": "nextval('vbe44tzkgsjg_knowledge_revisions_id_seq'::regclass)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_revisions",
+   "column_name": "entry_id",
+   "data_type": "bigint",
+   "udt_name": "int8",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_revisions",
+   "column_name": "snapshot",
+   "data_type": "jsonb",
+   "udt_name": "jsonb",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_revisions",
+   "column_name": "actor",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_revisions",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_sources",
+   "column_name": "entry_id",
+   "data_type": "bigint",
+   "udt_name": "int8",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_sources",
+   "column_name": "extraction_id",
+   "data_type": "uuid",
+   "udt_name": "uuid",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_sources",
+   "column_name": "label_id",
+   "data_type": "bigint",
+   "udt_name": "int8",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_sources",
+   "column_name": "task_id",
+   "data_type": "bigint",
+   "udt_name": "int8",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_sources",
+   "column_name": "snapshot",
+   "data_type": "jsonb",
+   "udt_name": "jsonb",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_sources",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_label_reviews",
+   "column_name": "id",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": "nextval('vbe44tzkgsjg_label_reviews_id_seq'::regclass)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_label_reviews",
+   "column_name": "task_item_id",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_label_reviews",
+   "column_name": "turn_index",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_label_reviews",
+   "column_name": "reviewer",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_label_reviews",
+   "column_name": "decision",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_label_reviews",
+   "column_name": "reason",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_label_reviews",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_label_reviews",
+   "column_name": "reject_type",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "id",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": "nextval('vbe44tzkgsjg_labels_id_seq'::regclass)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "task_item_id",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "session_id",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "turn_index",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "speaker",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "problem_types",
+   "data_type": "jsonb",
+   "udt_name": "jsonb",
+   "is_nullable": "NO",
+   "column_default": "'[]'::jsonb"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "severity",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "'中'::text"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "comment",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "expected_behavior",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "context_range",
+   "data_type": "jsonb",
+   "udt_name": "jsonb",
+   "is_nullable": "NO",
+   "column_default": "'{\"mode\": \"full\"}'::jsonb"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "context",
+   "data_type": "jsonb",
+   "udt_name": "jsonb",
+   "is_nullable": "NO",
+   "column_default": "'[]'::jsonb"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "annotator",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "review_decision",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "review_reason",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "reviewed_by",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "reviewed_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "missed",
+   "data_type": "boolean",
+   "udt_name": "bool",
+   "is_nullable": "NO",
+   "column_default": "false"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "missed_from",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "in_evalset",
+   "data_type": "boolean",
+   "udt_name": "bool",
+   "is_nullable": "NO",
+   "column_default": "false"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "review_note",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "unevaluable",
+   "data_type": "boolean",
+   "udt_name": "bool",
+   "is_nullable": "NO",
+   "column_default": "false"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "unevaluable_reasons",
+   "data_type": "jsonb",
+   "udt_name": "jsonb",
+   "is_nullable": "NO",
+   "column_default": "'[]'::jsonb"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "unevaluable_note",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "unconverted_stage",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "unconverted_note",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "reject_type",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "column_name": "ai_source_snapshot_id",
+   "data_type": "bigint",
+   "udt_name": "int8",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_members",
+   "column_name": "id",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": "nextval('vbe44tzkgsjg_members_id_seq'::regclass)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_members",
+   "column_name": "name",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_members",
+   "column_name": "role",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "'admin'::text"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_members",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_optimizations",
+   "column_name": "id",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": "nextval('vbe44tzkgsjg_prompt_optimizations_id_seq'::regclass)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_optimizations",
+   "column_name": "task_item_id",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_optimizations",
+   "column_name": "rule_name",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_optimizations",
+   "column_name": "old_prompt",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "''::text"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_optimizations",
+   "column_name": "new_prompt",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_optimizations",
+   "column_name": "rationale",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "''::text"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_optimizations",
+   "column_name": "feedback_digest",
+   "data_type": "jsonb",
+   "udt_name": "jsonb",
+   "is_nullable": "NO",
+   "column_default": "'{}'::jsonb"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_optimizations",
+   "column_name": "model_id",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_optimizations",
+   "column_name": "status",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "'proposed'::text"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_optimizations",
+   "column_name": "applied_by",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_optimizations",
+   "column_name": "applied_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_optimizations",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_review_prompt_suggestions",
+   "column_name": "id",
+   "data_type": "uuid",
+   "udt_name": "uuid",
+   "is_nullable": "NO",
+   "column_default": "gen_random_uuid()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_review_prompt_suggestions",
+   "column_name": "task_id",
+   "data_type": "bigint",
+   "udt_name": "int8",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_review_prompt_suggestions",
+   "column_name": "created_by",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_review_prompt_suggestions",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_review_prompt_suggestions",
+   "column_name": "model",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_review_prompt_suggestions",
+   "column_name": "snapshot",
+   "data_type": "jsonb",
+   "udt_name": "jsonb",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_review_prompt_suggestions",
+   "column_name": "result",
+   "data_type": "jsonb",
+   "udt_name": "jsonb",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_sessions",
+   "column_name": "id",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": "nextval('vbe44tzkgsjg_sessions_id_seq'::regclass)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_sessions",
+   "column_name": "session_key",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_sessions",
+   "column_name": "user_id",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_sessions",
+   "column_name": "robot_id",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_sessions",
+   "column_name": "leads_source_id",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_sessions",
+   "column_name": "leads_source",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_sessions",
+   "column_name": "call_time",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_sessions",
+   "column_name": "duration_sec",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_sessions",
+   "column_name": "wechat_status",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_sessions",
+   "column_name": "convert_status",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_sessions",
+   "column_name": "convert_time",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_sessions",
+   "column_name": "record_url",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_sessions",
+   "column_name": "imported_file",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_sessions",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_sessions",
+   "column_name": "audio_url",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_sessions",
+   "column_name": "audio_name",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_sessions",
+   "column_name": "audio_uploaded_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_sessions",
+   "column_name": "uploaded_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_sessions",
+   "column_name": "user_prompt",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_settings",
+   "column_name": "key",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_settings",
+   "column_name": "value",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_settings",
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_task_items",
+   "column_name": "id",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": "nextval('vbe44tzkgsjg_task_items_id_seq'::regclass)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_task_items",
+   "column_name": "task_id",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_task_items",
+   "column_name": "session_id",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_task_items",
+   "column_name": "assignee",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_task_items",
+   "column_name": "status",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "'pending'::text"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_task_items",
+   "column_name": "reject_note",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_task_items",
+   "column_name": "submitted_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_task_items",
+   "column_name": "reviewed_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_task_items",
+   "column_name": "reviewed_by",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_task_items",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_task_items",
+   "column_name": "audit_status",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "'unaudited'::text"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_task_items",
+   "column_name": "audited_by",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_task_items",
+   "column_name": "audited_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_tasks",
+   "column_name": "id",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": "nextval('vbe44tzkgsjg_tasks_id_seq'::regclass)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_tasks",
+   "column_name": "title",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_tasks",
+   "column_name": "deadline",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_tasks",
+   "column_name": "per_day",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": "5"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_tasks",
+   "column_name": "status",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": "'active'::text"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_tasks",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_tasks",
+   "column_name": "needs_review",
+   "data_type": "boolean",
+   "udt_name": "bool",
+   "is_nullable": "NO",
+   "column_default": "true"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_turns",
+   "column_name": "id",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": "nextval('vbe44tzkgsjg_turns_id_seq'::regclass)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_turns",
+   "column_name": "session_id",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_turns",
+   "column_name": "turn_index",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_turns",
+   "column_name": "role",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_turns",
+   "column_name": "text",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_turns",
+   "column_name": "flags",
+   "data_type": "jsonb",
+   "udt_name": "jsonb",
+   "is_nullable": "NO",
+   "column_default": "'[]'::jsonb"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_turns",
+   "column_name": "wait_ms",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_turns",
+   "column_name": "start_sec",
+   "data_type": "real",
+   "udt_name": "float4",
+   "is_nullable": "YES",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_heads",
+   "column_name": "key",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_heads",
+   "column_name": "version",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_heads",
+   "column_name": "content",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_heads",
+   "column_name": "updated_by",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_heads",
+   "column_name": "updated_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_versions",
+   "column_name": "key",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_versions",
+   "column_name": "version",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_versions",
+   "column_name": "content",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_versions",
+   "column_name": "action",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_versions",
+   "column_name": "created_by",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_versions",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_rule_versions",
+   "column_name": "rule_id",
+   "data_type": "bigint",
+   "udt_name": "int8",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_rule_versions",
+   "column_name": "version",
+   "data_type": "integer",
+   "udt_name": "int4",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_rule_versions",
+   "column_name": "snapshot",
+   "data_type": "jsonb",
+   "udt_name": "jsonb",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_rule_versions",
+   "column_name": "action",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_rule_versions",
+   "column_name": "created_by",
+   "data_type": "text",
+   "udt_name": "text",
+   "is_nullable": "NO",
+   "column_default": null
+  },
+  {
+   "table_name": "vbe44tzkgsjg_rule_versions",
+   "column_name": "created_at",
+   "data_type": "timestamp with time zone",
+   "udt_name": "timestamptz",
+   "is_nullable": "NO",
+   "column_default": "now()"
+  }
+ ],
+ "indexes": [
+  {
+   "tablename": "vbe44tzkgsjg_ai_batch_cases",
+   "indexname": "vbe44tzkgsjg_ai_batch_cases_batch_id_task_item_id_key",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_ai_batch_cases_batch_id_task_item_id_key ON public.vbe44tzkgsjg_ai_batch_cases USING btree (batch_id, task_item_id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_ai_batch_cases",
+   "indexname": "vbe44tzkgsjg_ai_batch_cases_item_idx",
+   "indexdef": "CREATE INDEX vbe44tzkgsjg_ai_batch_cases_item_idx ON public.vbe44tzkgsjg_ai_batch_cases USING btree (task_item_id, state)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_ai_batch_cases",
+   "indexname": "vbe44tzkgsjg_ai_batch_cases_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_ai_batch_cases_pkey ON public.vbe44tzkgsjg_ai_batch_cases USING btree (id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_ai_batch_human_turns",
+   "indexname": "vbe44tzkgsjg_ai_batch_human_turns_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_ai_batch_human_turns_pkey ON public.vbe44tzkgsjg_ai_batch_human_turns USING btree (run_id, turn_index)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_ai_batches",
+   "indexname": "vbe44tzkgsjg_ai_batches_actor_request_key_key",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_ai_batches_actor_request_key_key ON public.vbe44tzkgsjg_ai_batches USING btree (actor, request_key)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_ai_batches",
+   "indexname": "vbe44tzkgsjg_ai_batches_created_idx",
+   "indexdef": "CREATE INDEX vbe44tzkgsjg_ai_batches_created_idx ON public.vbe44tzkgsjg_ai_batches USING btree (created_at DESC)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_ai_batches",
+   "indexname": "vbe44tzkgsjg_ai_batches_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_ai_batches_pkey ON public.vbe44tzkgsjg_ai_batches USING btree (id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_ai_case_context",
+   "indexname": "vbe44tzkgsjg_ai_case_context_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_ai_case_context_pkey ON public.vbe44tzkgsjg_ai_case_context USING btree (task_item_id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_ai_labels",
+   "indexname": "idx_vbe44tzkgsjg_ai_labels_item",
+   "indexdef": "CREATE INDEX idx_vbe44tzkgsjg_ai_labels_item ON public.vbe44tzkgsjg_ai_labels USING btree (task_item_id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_ai_labels",
+   "indexname": "vbe44tzkgsjg_ai_labels_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_ai_labels_pkey ON public.vbe44tzkgsjg_ai_labels USING btree (id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_ai_labels",
+   "indexname": "vbe44tzkgsjg_ai_labels_task_item_id_turn_index_key",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_ai_labels_task_item_id_turn_index_key ON public.vbe44tzkgsjg_ai_labels USING btree (task_item_id, turn_index)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_ai_suggestion_snapshots",
+   "indexname": "vbe44tzkgsjg_ai_suggestion_snapshots_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_ai_suggestion_snapshots_pkey ON public.vbe44tzkgsjg_ai_suggestion_snapshots USING btree (id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_ai_suggestion_snapshots",
+   "indexname": "vbe44tzkgsjg_ai_suggestion_snapshots_run_id_turn_index_key",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_ai_suggestion_snapshots_run_id_turn_index_key ON public.vbe44tzkgsjg_ai_suggestion_snapshots USING btree (run_id, turn_index)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_custom_tags",
+   "indexname": "vbe44tzkgsjg_custom_tags_name_key",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_custom_tags_name_key ON public.vbe44tzkgsjg_custom_tags USING btree (name)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_custom_tags",
+   "indexname": "vbe44tzkgsjg_custom_tags_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_custom_tags_pkey ON public.vbe44tzkgsjg_custom_tags USING btree (id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_evalset_items",
+   "indexname": "idx_vbe44tzkgsjg_evalset_items_item",
+   "indexdef": "CREATE INDEX idx_vbe44tzkgsjg_evalset_items_item ON public.vbe44tzkgsjg_evalset_items USING btree (task_item_id, turn_index)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_evalset_items",
+   "indexname": "vbe44tzkgsjg_evalset_items_evalset_id_task_item_id_turn_ind_key",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_evalset_items_evalset_id_task_item_id_turn_ind_key ON public.vbe44tzkgsjg_evalset_items USING btree (evalset_id, task_item_id, turn_index)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_evalset_items",
+   "indexname": "vbe44tzkgsjg_evalset_items_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_evalset_items_pkey ON public.vbe44tzkgsjg_evalset_items USING btree (id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_evalsets",
+   "indexname": "vbe44tzkgsjg_evalsets_name_key",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_evalsets_name_key ON public.vbe44tzkgsjg_evalsets USING btree (name)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_evalsets",
+   "indexname": "vbe44tzkgsjg_evalsets_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_evalsets_pkey ON public.vbe44tzkgsjg_evalsets USING btree (id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_knowledge_annotation_requests",
+   "indexname": "vbe44tzkgsjg_knowledge_annotation_item_idx",
+   "indexdef": "CREATE INDEX vbe44tzkgsjg_knowledge_annotation_item_idx ON public.vbe44tzkgsjg_knowledge_annotation_requests USING btree (task_item_id, created_at DESC)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_knowledge_annotation_requests",
+   "indexname": "vbe44tzkgsjg_knowledge_annotation_requests_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_knowledge_annotation_requests_pkey ON public.vbe44tzkgsjg_knowledge_annotation_requests USING btree (id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_knowledge_entries",
+   "indexname": "vbe44tzkgsjg_knowledge_entries_enabled_idx",
+   "indexdef": "CREATE INDEX vbe44tzkgsjg_knowledge_entries_enabled_idx ON public.vbe44tzkgsjg_knowledge_entries USING btree (enabled, id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_knowledge_entries",
+   "indexname": "vbe44tzkgsjg_knowledge_entries_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_knowledge_entries_pkey ON public.vbe44tzkgsjg_knowledge_entries USING btree (id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_knowledge_extractions",
+   "indexname": "vbe44tzkgsjg_extractions_task_idx",
+   "indexdef": "CREATE INDEX vbe44tzkgsjg_extractions_task_idx ON public.vbe44tzkgsjg_knowledge_extractions USING btree (task_id, created_at DESC)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_knowledge_extractions",
+   "indexname": "vbe44tzkgsjg_knowledge_extrac_task_id_input_hash_version_mo_key",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_knowledge_extrac_task_id_input_hash_version_mo_key ON public.vbe44tzkgsjg_knowledge_extractions USING btree (task_id, input_hash, version, model)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_knowledge_extractions",
+   "indexname": "vbe44tzkgsjg_knowledge_extractions_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_knowledge_extractions_pkey ON public.vbe44tzkgsjg_knowledge_extractions USING btree (id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_knowledge_processing",
+   "indexname": "vbe44tzkgsjg_knowledge_processing_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_knowledge_processing_pkey ON public.vbe44tzkgsjg_knowledge_processing USING btree (extraction_id, item_index)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_knowledge_revisions",
+   "indexname": "vbe44tzkgsjg_knowledge_revisions_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_knowledge_revisions_pkey ON public.vbe44tzkgsjg_knowledge_revisions USING btree (id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_knowledge_sources",
+   "indexname": "vbe44tzkgsjg_knowledge_sources_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_knowledge_sources_pkey ON public.vbe44tzkgsjg_knowledge_sources USING btree (entry_id, extraction_id, label_id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_label_reviews",
+   "indexname": "idx_vbe44tzkgsjg_label_reviews_item_turn",
+   "indexdef": "CREATE INDEX idx_vbe44tzkgsjg_label_reviews_item_turn ON public.vbe44tzkgsjg_label_reviews USING btree (task_item_id, turn_index, id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_label_reviews",
+   "indexname": "vbe44tzkgsjg_label_reviews_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_label_reviews_pkey ON public.vbe44tzkgsjg_label_reviews USING btree (id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_labels",
+   "indexname": "idx_vbe44tzkgsjg_labels_evalset",
+   "indexdef": "CREATE INDEX idx_vbe44tzkgsjg_labels_evalset ON public.vbe44tzkgsjg_labels USING btree (in_evalset) WHERE (in_evalset = true)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_labels",
+   "indexname": "idx_vbe44tzkgsjg_labels_review",
+   "indexdef": "CREATE INDEX idx_vbe44tzkgsjg_labels_review ON public.vbe44tzkgsjg_labels USING btree (task_item_id, review_decision)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_labels",
+   "indexname": "idx_vbe44tzkgsjg_labels_session",
+   "indexdef": "CREATE INDEX idx_vbe44tzkgsjg_labels_session ON public.vbe44tzkgsjg_labels USING btree (session_id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_labels",
+   "indexname": "idx_vbe44tzkgsjg_labels_unevaluable",
+   "indexdef": "CREATE INDEX idx_vbe44tzkgsjg_labels_unevaluable ON public.vbe44tzkgsjg_labels USING btree (unevaluable) WHERE (unevaluable = true)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_labels",
+   "indexname": "vbe44tzkgsjg_labels_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_labels_pkey ON public.vbe44tzkgsjg_labels USING btree (id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_labels",
+   "indexname": "vbe44tzkgsjg_labels_task_item_id_turn_index_key",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_labels_task_item_id_turn_index_key ON public.vbe44tzkgsjg_labels USING btree (task_item_id, turn_index)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_members",
+   "indexname": "vbe44tzkgsjg_members_name_key",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_members_name_key ON public.vbe44tzkgsjg_members USING btree (name)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_members",
+   "indexname": "vbe44tzkgsjg_members_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_members_pkey ON public.vbe44tzkgsjg_members USING btree (id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_prompt_optimizations",
+   "indexname": "idx_vbe44tzkgsjg_prompt_opt_item",
+   "indexdef": "CREATE INDEX idx_vbe44tzkgsjg_prompt_opt_item ON public.vbe44tzkgsjg_prompt_optimizations USING btree (task_item_id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_prompt_optimizations",
+   "indexname": "idx_vbe44tzkgsjg_prompt_opt_status",
+   "indexdef": "CREATE INDEX idx_vbe44tzkgsjg_prompt_opt_status ON public.vbe44tzkgsjg_prompt_optimizations USING btree (status)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_prompt_optimizations",
+   "indexname": "uq_vbe44tzkgsjg_prompt_opt_proposed_uniq",
+   "indexdef": "CREATE UNIQUE INDEX uq_vbe44tzkgsjg_prompt_opt_proposed_uniq ON public.vbe44tzkgsjg_prompt_optimizations USING btree (task_item_id, rule_name) WHERE (status = 'proposed'::text)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_prompt_optimizations",
+   "indexname": "vbe44tzkgsjg_prompt_optimizations_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_prompt_optimizations_pkey ON public.vbe44tzkgsjg_prompt_optimizations USING btree (id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_review_prompt_suggestions",
+   "indexname": "review_prompt_suggestions_task_created",
+   "indexdef": "CREATE INDEX review_prompt_suggestions_task_created ON public.vbe44tzkgsjg_review_prompt_suggestions USING btree (task_id, created_at DESC)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_review_prompt_suggestions",
+   "indexname": "vbe44tzkgsjg_review_prompt_suggestions_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_review_prompt_suggestions_pkey ON public.vbe44tzkgsjg_review_prompt_suggestions USING btree (id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_sessions",
+   "indexname": "idx_vbe44tzkgsjg_sessions_time",
+   "indexdef": "CREATE INDEX idx_vbe44tzkgsjg_sessions_time ON public.vbe44tzkgsjg_sessions USING btree (call_time)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_sessions",
+   "indexname": "idx_vbe44tzkgsjg_sessions_user",
+   "indexdef": "CREATE INDEX idx_vbe44tzkgsjg_sessions_user ON public.vbe44tzkgsjg_sessions USING btree (user_id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_sessions",
+   "indexname": "vbe44tzkgsjg_sessions_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_sessions_pkey ON public.vbe44tzkgsjg_sessions USING btree (id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_sessions",
+   "indexname": "vbe44tzkgsjg_sessions_session_key_key",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_sessions_session_key_key ON public.vbe44tzkgsjg_sessions USING btree (session_key)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_settings",
+   "indexname": "vbe44tzkgsjg_settings_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_settings_pkey ON public.vbe44tzkgsjg_settings USING btree (key)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_task_items",
+   "indexname": "idx_vbe44tzkgsjg_taskitems_assignee",
+   "indexdef": "CREATE INDEX idx_vbe44tzkgsjg_taskitems_assignee ON public.vbe44tzkgsjg_task_items USING btree (assignee, status)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_task_items",
+   "indexname": "uniq_vbe44tzkgsjg_taskitem_session",
+   "indexdef": "CREATE UNIQUE INDEX uniq_vbe44tzkgsjg_taskitem_session ON public.vbe44tzkgsjg_task_items USING btree (task_id, session_id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_task_items",
+   "indexname": "vbe44tzkgsjg_task_items_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_task_items_pkey ON public.vbe44tzkgsjg_task_items USING btree (id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_task_items",
+   "indexname": "vbe44tzkgsjg_task_items_task_id_session_id_assignee_key",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_task_items_task_id_session_id_assignee_key ON public.vbe44tzkgsjg_task_items USING btree (task_id, session_id, assignee)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_tasks",
+   "indexname": "vbe44tzkgsjg_tasks_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_tasks_pkey ON public.vbe44tzkgsjg_tasks USING btree (id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_turns",
+   "indexname": "idx_vbe44tzkgsjg_turns_session",
+   "indexdef": "CREATE INDEX idx_vbe44tzkgsjg_turns_session ON public.vbe44tzkgsjg_turns USING btree (session_id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_turns",
+   "indexname": "vbe44tzkgsjg_turns_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_turns_pkey ON public.vbe44tzkgsjg_turns USING btree (id)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_turns",
+   "indexname": "vbe44tzkgsjg_turns_session_id_turn_index_key",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_turns_session_id_turn_index_key ON public.vbe44tzkgsjg_turns USING btree (session_id, turn_index)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_prompt_heads",
+   "indexname": "vbe44tzkgsjg_prompt_heads_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_prompt_heads_pkey ON public.vbe44tzkgsjg_prompt_heads USING btree (key)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_prompt_versions",
+   "indexname": "vbe44tzkgsjg_prompt_versions_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_prompt_versions_pkey ON public.vbe44tzkgsjg_prompt_versions USING btree (key, version)"
+  },
+  {
+   "tablename": "vbe44tzkgsjg_rule_versions",
+   "indexname": "vbe44tzkgsjg_rule_versions_pkey",
+   "indexdef": "CREATE UNIQUE INDEX vbe44tzkgsjg_rule_versions_pkey ON public.vbe44tzkgsjg_rule_versions USING btree (rule_id, version)"
+  }
+ ],
+ "constraints": [
+  {
+   "table_name": "vbe44tzkgsjg_ai_batch_cases",
+   "conname": "vbe44tzkgsjg_ai_batch_cases_batch_id_fkey",
+   "contype": "f",
+   "definition": "FOREIGN KEY (batch_id) REFERENCES vbe44tzkgsjg_ai_batches(id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_batch_cases",
+   "conname": "vbe44tzkgsjg_ai_batch_cases_batch_id_task_item_id_key",
+   "contype": "u",
+   "definition": "UNIQUE (batch_id, task_item_id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_batch_cases",
+   "conname": "vbe44tzkgsjg_ai_batch_cases_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_batch_cases",
+   "conname": "vbe44tzkgsjg_ai_batch_cases_state_check",
+   "contype": "c",
+   "definition": "CHECK ((state = ANY (ARRAY['pending'::text, 'running'::text, 'succeeded'::text, 'failed'::text, 'interrupted'::text])))"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_batch_human_turns",
+   "conname": "vbe44tzkgsjg_ai_batch_human_turns_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (run_id, turn_index)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_batch_human_turns",
+   "conname": "vbe44tzkgsjg_ai_batch_human_turns_run_id_fkey",
+   "contype": "f",
+   "definition": "FOREIGN KEY (run_id) REFERENCES vbe44tzkgsjg_ai_batch_cases(id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_batches",
+   "conname": "vbe44tzkgsjg_ai_batches_actor_request_key_key",
+   "contype": "u",
+   "definition": "UNIQUE (actor, request_key)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_batches",
+   "conname": "vbe44tzkgsjg_ai_batches_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_batches",
+   "conname": "vbe44tzkgsjg_ai_batches_source_check",
+   "contype": "c",
+   "definition": "CHECK ((source = ANY (ARRAY['ai-review'::text, 'task'::text])))"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_case_context",
+   "conname": "vbe44tzkgsjg_ai_case_context_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (task_item_id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_case_context",
+   "conname": "vbe44tzkgsjg_ai_case_context_run_id_fkey",
+   "contype": "f",
+   "definition": "FOREIGN KEY (run_id) REFERENCES vbe44tzkgsjg_ai_batch_cases(id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_labels",
+   "conname": "vbe44tzkgsjg_ai_labels_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_labels",
+   "conname": "vbe44tzkgsjg_ai_labels_snapshot_id_fkey",
+   "contype": "f",
+   "definition": "FOREIGN KEY (snapshot_id) REFERENCES vbe44tzkgsjg_ai_suggestion_snapshots(id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_labels",
+   "conname": "vbe44tzkgsjg_ai_labels_status_check",
+   "contype": "c",
+   "definition": "CHECK ((status = ANY (ARRAY['suggested'::text, 'accepted'::text, 'dismissed'::text])))"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_labels",
+   "conname": "vbe44tzkgsjg_ai_labels_task_item_id_fkey",
+   "contype": "f",
+   "definition": "FOREIGN KEY (task_item_id) REFERENCES vbe44tzkgsjg_task_items(id) ON DELETE CASCADE"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_labels",
+   "conname": "vbe44tzkgsjg_ai_labels_task_item_id_turn_index_key",
+   "contype": "u",
+   "definition": "UNIQUE (task_item_id, turn_index)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_suggestion_snapshots",
+   "conname": "vbe44tzkgsjg_ai_suggestion_snapshots_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_suggestion_snapshots",
+   "conname": "vbe44tzkgsjg_ai_suggestion_snapshots_run_id_fkey",
+   "contype": "f",
+   "definition": "FOREIGN KEY (run_id) REFERENCES vbe44tzkgsjg_ai_batch_cases(id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_suggestion_snapshots",
+   "conname": "vbe44tzkgsjg_ai_suggestion_snapshots_run_id_turn_index_key",
+   "contype": "u",
+   "definition": "UNIQUE (run_id, turn_index)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_ai_suggestion_snapshots",
+   "conname": "vbe44tzkgsjg_ai_suggestion_snapshots_status_check",
+   "contype": "c",
+   "definition": "CHECK ((status = ANY (ARRAY['suggested'::text, 'accepted'::text, 'dismissed'::text, 'protected'::text])))"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_custom_tags",
+   "conname": "vbe44tzkgsjg_custom_tags_name_key",
+   "contype": "u",
+   "definition": "UNIQUE (name)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_custom_tags",
+   "conname": "vbe44tzkgsjg_custom_tags_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_evalset_items",
+   "conname": "vbe44tzkgsjg_evalset_items_evalset_id_fkey",
+   "contype": "f",
+   "definition": "FOREIGN KEY (evalset_id) REFERENCES vbe44tzkgsjg_evalsets(id) ON DELETE CASCADE"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_evalset_items",
+   "conname": "vbe44tzkgsjg_evalset_items_evalset_id_task_item_id_turn_ind_key",
+   "contype": "u",
+   "definition": "UNIQUE (evalset_id, task_item_id, turn_index)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_evalset_items",
+   "conname": "vbe44tzkgsjg_evalset_items_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_evalset_items",
+   "conname": "vbe44tzkgsjg_evalset_items_task_item_id_fkey",
+   "contype": "f",
+   "definition": "FOREIGN KEY (task_item_id) REFERENCES vbe44tzkgsjg_task_items(id) ON DELETE CASCADE"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_evalsets",
+   "conname": "vbe44tzkgsjg_evalsets_name_key",
+   "contype": "u",
+   "definition": "UNIQUE (name)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_evalsets",
+   "conname": "vbe44tzkgsjg_evalsets_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_annotation_requests",
+   "conname": "vbe44tzkgsjg_knowledge_annotation_requests_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_annotation_requests",
+   "conname": "vbe44tzkgsjg_knowledge_annotation_requests_state_check",
+   "contype": "c",
+   "definition": "CHECK ((state = ANY (ARRAY['preparing'::text, 'scoring'::text, 'prepared'::text, 'sent'::text, 'validating'::text, 'saving'::text, 'completed'::text, 'failed'::text])))"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_entries",
+   "conname": "vbe44tzkgsjg_knowledge_entries_case_type_check",
+   "contype": "c",
+   "definition": "CHECK ((case_type = ANY (ARRAY['positive'::text, 'negative'::text])))"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_entries",
+   "conname": "vbe44tzkgsjg_knowledge_entries_history_check",
+   "contype": "c",
+   "definition": "CHECK ((jsonb_typeof(history) = 'array'::text))"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_entries",
+   "conname": "vbe44tzkgsjg_knowledge_entries_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_extractions",
+   "conname": "vbe44tzkgsjg_knowledge_extrac_task_id_input_hash_version_mo_key",
+   "contype": "u",
+   "definition": "UNIQUE (task_id, input_hash, version, model)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_extractions",
+   "conname": "vbe44tzkgsjg_knowledge_extractions_ingestion_status_check",
+   "contype": "c",
+   "definition": "CHECK ((ingestion_status = ANY (ARRAY['pending'::text, 'running'::text, 'completed'::text, 'failed'::text])))"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_extractions",
+   "conname": "vbe44tzkgsjg_knowledge_extractions_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_extractions",
+   "conname": "vbe44tzkgsjg_knowledge_extractions_status_check",
+   "contype": "c",
+   "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'running'::text, 'failed'::text, 'completed'::text])))"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_extractions",
+   "conname": "vbe44tzkgsjg_knowledge_extractions_task_id_fkey",
+   "contype": "f",
+   "definition": "FOREIGN KEY (task_id) REFERENCES vbe44tzkgsjg_tasks(id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_processing",
+   "conname": "vbe44tzkgsjg_knowledge_processing_entry_id_fkey",
+   "contype": "f",
+   "definition": "FOREIGN KEY (entry_id) REFERENCES vbe44tzkgsjg_knowledge_entries(id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_processing",
+   "conname": "vbe44tzkgsjg_knowledge_processing_outcome_check",
+   "contype": "c",
+   "definition": "CHECK ((outcome = ANY (ARRAY['new'::text, 'updated'::text, 'duplicate'::text, 'protected'::text, 'conflict'::text])))"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_processing",
+   "conname": "vbe44tzkgsjg_knowledge_processing_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (extraction_id, item_index)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_revisions",
+   "conname": "vbe44tzkgsjg_knowledge_revisions_entry_id_fkey",
+   "contype": "f",
+   "definition": "FOREIGN KEY (entry_id) REFERENCES vbe44tzkgsjg_knowledge_entries(id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_revisions",
+   "conname": "vbe44tzkgsjg_knowledge_revisions_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_sources",
+   "conname": "vbe44tzkgsjg_knowledge_sources_entry_id_fkey",
+   "contype": "f",
+   "definition": "FOREIGN KEY (entry_id) REFERENCES vbe44tzkgsjg_knowledge_entries(id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_knowledge_sources",
+   "conname": "vbe44tzkgsjg_knowledge_sources_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (entry_id, extraction_id, label_id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_label_reviews",
+   "conname": "vbe44tzkgsjg_label_reviews_decision_check",
+   "contype": "c",
+   "definition": "CHECK ((decision = ANY (ARRAY['approved'::text, 'rejected'::text, 'missed'::text])))"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_label_reviews",
+   "conname": "vbe44tzkgsjg_label_reviews_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_label_reviews",
+   "conname": "vbe44tzkgsjg_label_reviews_reject_type_check",
+   "contype": "c",
+   "definition": "CHECK (((reject_type IS NULL) OR (reject_type = ANY (ARRAY['wrong_problem_type'::text, 'unreasonable_reason'::text]))))"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_label_reviews",
+   "conname": "vbe44tzkgsjg_label_reviews_task_item_id_fkey",
+   "contype": "f",
+   "definition": "FOREIGN KEY (task_item_id) REFERENCES vbe44tzkgsjg_task_items(id) ON DELETE CASCADE"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "conname": "vbe44tzkgsjg_labels_ai_source_snapshot_id_fkey",
+   "contype": "f",
+   "definition": "FOREIGN KEY (ai_source_snapshot_id) REFERENCES vbe44tzkgsjg_ai_suggestion_snapshots(id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "conname": "vbe44tzkgsjg_labels_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "conname": "vbe44tzkgsjg_labels_reject_type_check",
+   "contype": "c",
+   "definition": "CHECK (((reject_type IS NULL) OR (reject_type = ANY (ARRAY['wrong_problem_type'::text, 'unreasonable_reason'::text]))))"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "conname": "vbe44tzkgsjg_labels_review_decision_check",
+   "contype": "c",
+   "definition": "CHECK ((review_decision = ANY (ARRAY['approved'::text, 'rejected'::text])))"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "conname": "vbe44tzkgsjg_labels_session_id_fkey",
+   "contype": "f",
+   "definition": "FOREIGN KEY (session_id) REFERENCES vbe44tzkgsjg_sessions(id) ON DELETE CASCADE"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "conname": "vbe44tzkgsjg_labels_severity_check",
+   "contype": "c",
+   "definition": "CHECK ((severity = ANY (ARRAY['低'::text, '中'::text, '高'::text])))"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "conname": "vbe44tzkgsjg_labels_task_item_id_fkey",
+   "contype": "f",
+   "definition": "FOREIGN KEY (task_item_id) REFERENCES vbe44tzkgsjg_task_items(id) ON DELETE CASCADE"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "conname": "vbe44tzkgsjg_labels_task_item_id_turn_index_key",
+   "contype": "u",
+   "definition": "UNIQUE (task_item_id, turn_index)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_labels",
+   "conname": "vbe44tzkgsjg_labels_unconverted_stage_check",
+   "contype": "c",
+   "definition": "CHECK (((unconverted_stage IS NULL) OR (unconverted_stage = ANY (ARRAY['加微信'::text, '搜小程序'::text, '支付'::text]))))"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_members",
+   "conname": "vbe44tzkgsjg_members_name_key",
+   "contype": "u",
+   "definition": "UNIQUE (name)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_members",
+   "conname": "vbe44tzkgsjg_members_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_members",
+   "conname": "vbe44tzkgsjg_members_role_check",
+   "contype": "c",
+   "definition": "CHECK ((role = 'admin'::text))"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_optimizations",
+   "conname": "vbe44tzkgsjg_prompt_optimizations_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_optimizations",
+   "conname": "vbe44tzkgsjg_prompt_optimizations_status_check",
+   "contype": "c",
+   "definition": "CHECK ((status = ANY (ARRAY['proposed'::text, 'applied'::text, 'discarded'::text])))"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_optimizations",
+   "conname": "vbe44tzkgsjg_prompt_optimizations_task_item_id_fkey",
+   "contype": "f",
+   "definition": "FOREIGN KEY (task_item_id) REFERENCES vbe44tzkgsjg_task_items(id) ON DELETE CASCADE"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_review_prompt_suggestions",
+   "conname": "vbe44tzkgsjg_review_prompt_suggestions_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_review_prompt_suggestions",
+   "conname": "vbe44tzkgsjg_review_prompt_suggestions_task_id_fkey",
+   "contype": "f",
+   "definition": "FOREIGN KEY (task_id) REFERENCES vbe44tzkgsjg_tasks(id) ON DELETE CASCADE"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_sessions",
+   "conname": "vbe44tzkgsjg_sessions_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_sessions",
+   "conname": "vbe44tzkgsjg_sessions_session_key_key",
+   "contype": "u",
+   "definition": "UNIQUE (session_key)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_settings",
+   "conname": "vbe44tzkgsjg_settings_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (key)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_task_items",
+   "conname": "vbe44tzkgsjg_task_items_audit_status_check",
+   "contype": "c",
+   "definition": "CHECK ((audit_status = ANY (ARRAY['unaudited'::text, 'audited'::text])))"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_task_items",
+   "conname": "vbe44tzkgsjg_task_items_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_task_items",
+   "conname": "vbe44tzkgsjg_task_items_session_id_fkey",
+   "contype": "f",
+   "definition": "FOREIGN KEY (session_id) REFERENCES vbe44tzkgsjg_sessions(id) ON DELETE CASCADE"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_task_items",
+   "conname": "vbe44tzkgsjg_task_items_status_check",
+   "contype": "c",
+   "definition": "CHECK ((status = ANY (ARRAY['pending'::text, 'in_progress'::text, 'pending_review'::text, 'approved'::text, 'rejected'::text])))"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_task_items",
+   "conname": "vbe44tzkgsjg_task_items_task_id_fkey",
+   "contype": "f",
+   "definition": "FOREIGN KEY (task_id) REFERENCES vbe44tzkgsjg_tasks(id) ON DELETE CASCADE"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_task_items",
+   "conname": "vbe44tzkgsjg_task_items_task_id_session_id_assignee_key",
+   "contype": "u",
+   "definition": "UNIQUE (task_id, session_id, assignee)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_tasks",
+   "conname": "vbe44tzkgsjg_tasks_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_tasks",
+   "conname": "vbe44tzkgsjg_tasks_status_check",
+   "contype": "c",
+   "definition": "CHECK ((status = ANY (ARRAY['active'::text, 'closed'::text])))"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_turns",
+   "conname": "vbe44tzkgsjg_turns_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (id)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_turns",
+   "conname": "vbe44tzkgsjg_turns_role_check",
+   "contype": "c",
+   "definition": "CHECK ((role = ANY (ARRAY['assistant'::text, 'user'::text])))"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_turns",
+   "conname": "vbe44tzkgsjg_turns_session_id_fkey",
+   "contype": "f",
+   "definition": "FOREIGN KEY (session_id) REFERENCES vbe44tzkgsjg_sessions(id) ON DELETE CASCADE"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_turns",
+   "conname": "vbe44tzkgsjg_turns_session_id_turn_index_key",
+   "contype": "u",
+   "definition": "UNIQUE (session_id, turn_index)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_heads",
+   "conname": "vbe44tzkgsjg_prompt_heads_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (key)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_heads",
+   "conname": "vbe44tzkgsjg_prompt_heads_version_check",
+   "contype": "c",
+   "definition": "CHECK ((version > 0))"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_versions",
+   "conname": "vbe44tzkgsjg_prompt_versions_action_check",
+   "contype": "c",
+   "definition": "CHECK ((action = ANY (ARRAY['save'::text, 'default'::text, 'rollback'::text])))"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_versions",
+   "conname": "vbe44tzkgsjg_prompt_versions_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (key, version)"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_prompt_versions",
+   "conname": "vbe44tzkgsjg_prompt_versions_version_check",
+   "contype": "c",
+   "definition": "CHECK ((version > 0))"
+  },
+  {
+   "table_name": "vbe44tzkgsjg_rule_versions",
+   "conname": "vbe44tzkgsjg_rule_versions_pkey",
+   "contype": "p",
+   "definition": "PRIMARY KEY (rule_id, version)"
+  }
+ ]
+}

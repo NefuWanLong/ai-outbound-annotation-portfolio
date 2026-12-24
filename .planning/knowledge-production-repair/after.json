@@ -1,0 +1,152 @@
+[
+  {
+    "table": "vbe44tzkgsjg_ai_batch_cases",
+    "count": "100",
+    "hash": "f17a9a8f92573d655be58a19b1dd9c8b"
+  },
+  {
+    "table": "vbe44tzkgsjg_ai_batch_human_turns",
+    "count": "6",
+    "hash": "85bdab7f5c89b6fe5039ca58f067864d"
+  },
+  {
+    "table": "vbe44tzkgsjg_ai_batches",
+    "count": "1",
+    "hash": "218bdd34c708f38574406567cd3e6182"
+  },
+  {
+    "table": "vbe44tzkgsjg_ai_case_context",
+    "count": "19",
+    "hash": "21b9b981ae401a62435b246277872b07"
+  },
+  {
+    "table": "vbe44tzkgsjg_ai_labels",
+    "count": "1024",
+    "hash": "e3bb697aa1ed6f736e954b5f6591ccd7"
+  },
+  {
+    "table": "vbe44tzkgsjg_ai_suggestion_snapshots",
+    "count": "81",
+    "hash": "5c219271c169d9890397e4c28e435de8"
+  },
+  {
+    "table": "vbe44tzkgsjg_bak_comment_linkswitch_1203",
+    "count": "21",
+    "hash": "0c0aafe59702320f657a3e1378520d86"
+  },
+  {
+    "table": "vbe44tzkgsjg_custom_tags",
+    "count": "31",
+    "hash": "5ffe79612b0cc4cb6f4303b010b37e67"
+  },
+  {
+    "table": "vbe44tzkgsjg_evalset_items",
+    "count": "315",
+    "hash": "721fcfd0bf0770a735dc358a8297b099"
+  },
+  {
+    "table": "vbe44tzkgsjg_evalsets",
+    "count": "1",
+    "hash": "6d3f89d9990fef300c79d97e7864d80c"
+  },
+  {
+    "table": "vbe44tzkgsjg_knowledge",
+    "count": "0",
+    "hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  {
+    "table": "vbe44tzkgsjg_knowledge_checkpoints",
+    "count": "15",
+    "hash": "9ae24f2ee6bbf398cc4dca332700f91f"
+  },
+  {
+    "table": "vbe44tzkgsjg_knowledge_entries",
+    "count": "29",
+    "hash": "4acaf4759805ae6f30f201966294357b"
+  },
+  {
+    "table": "vbe44tzkgsjg_knowledge_extractions",
+    "count": "0",
+    "hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  {
+    "table": "vbe44tzkgsjg_knowledge_jobs",
+    "count": "165",
+    "hash": "2e297fa76013c86df26c6bcfbb644ba9"
+  },
+  {
+    "table": "vbe44tzkgsjg_knowledge_logs",
+    "count": "2031",
+    "hash": "bce8062e25329eb1e82db8dc3c9fabab"
+  },
+  {
+    "table": "vbe44tzkgsjg_knowledge_processing",
+    "count": "0",
+    "hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  {
+    "table": "vbe44tzkgsjg_knowledge_revisions",
+    "count": "0",
+    "hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  {
+    "table": "vbe44tzkgsjg_knowledge_snapshots",
+    "count": "0",
+    "hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  {
+    "table": "vbe44tzkgsjg_knowledge_sources",
+    "count": "0",
+    "hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  {
+    "table": "vbe44tzkgsjg_knowledge_state",
+    "count": "1",
+    "hash": "fe0bedfb6d24226b86f9965b04914510"
+  },
+  {
+    "table": "vbe44tzkgsjg_label_reviews",
+    "count": "639",
+    "hash": "dcda0758a53d7aac40e90935c621f81e"
+  },
+  {
+    "table": "vbe44tzkgsjg_labels",
+    "count": "560",
+    "hash": "0b2c40e51a88f973cb3f3128bb779d86"
+  },
+  {
+    "table": "vbe44tzkgsjg_members",
+    "count": "20",
+    "hash": "58281f683773b8b82c166fd9a99150c4"
+  },
+  {
+    "table": "vbe44tzkgsjg_prompt_optimizations",
+    "count": "87",
+    "hash": "5fcbf911a6c2038483f4383236f61d7b"
+  },
+  {
+    "table": "vbe44tzkgsjg_sessions",
+    "count": "3998",
+    "hash": "4e5465a290f28e83fe9a212cf0cc63da"
+  },
+  {
+    "table": "vbe44tzkgsjg_settings",
+    "count": "6",
+    "hash": "48034958bd1139c240dfcc25c35c9d4c"
+  },
+  {
+    "table": "vbe44tzkgsjg_task_items",
+    "count": "603",
+    "hash": "0a734e3f7f31826198e1184d987abded"
+  },
+  {
+    "table": "vbe44tzkgsjg_tasks",
+    "count": "6",
+    "hash": "17ed225657597ff564d5be96b22d0a35"
+  },
+  {
+    "table": "vbe44tzkgsjg_turns",
+    "count": "94621",
+    "hash": "809a4faaecbff5259d1f66322e3f1af0"
+  }
+]

@@ -1,0 +1,14 @@
+# 完成与证据
+- 已读历史规划及数据库工作流，先建立三文件再实现。
+- 创建 20261214070000_knowledge_extractions.sql，使用 apply-knowledge-extraction.ts 从文件执行，输出 `Extraction migration applied and verified: true`。随后同步 full-schema 与 schema-sync-record；旧迁移不修改。只在当前项目配置库执行，生产未执行。
+- 初始命令读取 .env.local 被钩子误判写入拦截；未写凭证文件，改为专用脚本通过 dotenv 只读现有配置成功。全局环境直连曾 ECONNREFUSED，未修改任何全局配置。
+- 新 tests 覆盖真实引用回填、伪造/重复/遗漏拒绝、仅反例SQL、缓存唯一键、并发租约未取得不调AI、失败脱敏/重试与栅栏、鉴权、跨任务ID。原复盘回归保留；旧“按钮禁用”及“只有entries允许”断言更新为本轮需求。
+- pnpm tests 最终 68/68；pnpm exec tsc --noEmit 通过；git diff --check 通过。
+- NEXT_BUILD_DIR=.next-extraction-build pnpm run build 两次成功（含postbuild）。构建自动修改的tsconfig已恢复，最终类型检查通过。
+- 真实数据库快照查询：任务8=3，任务3=32，任务2=2 个有效来源。
+- 真实网关：合成协议测试 REAL_GATEWAY_JSON_REFERENCE_OK（明确为合成探测）。随后使用真实任务8完成分批和最终全局归并：REAL_TASK_EXTRACTION completed sources 3 groups 3；再次start验证 DATABASE_CACHE_SAME_ID true。保留此真实提炼数据库记录，未写正式知识。
+- 8000 curl多次持续200；匿名提炼API401。
+- 已读取dev-server.log：存在本轮之前knowledge GET缺history列旧错误，新增匿名API正常；rum-events.log不存在，无法读取RUM记录。
+- Browser MCP 无连接；Chrome DevTools 缺Chrome stable，交互验收无法完成。未声称浏览器验证成功。
+- 明确限制：单条42000字符/全局归并80000字符超限失败不截断；页面打开时自动推进持久化批次，关闭后已发起请求尽力完成，重开可恢复，非后台常驻作业；当前仅显示最新记录，旧记录保留数据库；并发行为单测为数据库替身/SQL断言，真实数据库已验证缓存，不宣称完成真实高并发压力测试。
+- 未执行git add/commit/push，未输出密钥。

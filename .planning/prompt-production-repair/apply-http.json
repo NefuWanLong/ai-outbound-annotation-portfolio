@@ -1,0 +1,32 @@
+[
+  {
+    "taskId": 1,
+    "status": 502,
+    "body": "{\"error\":\"Prompt 建议生成或读取失败，请重试（需先部署数据库迁移）\"}"
+  },
+  {
+    "taskId": 2,
+    "status": 502,
+    "body": "{\"error\":\"Prompt 建议生成或读取失败，请重试（需先部署数据库迁移）\"}"
+  },
+  {
+    "taskId": 3,
+    "status": 502,
+    "body": "{\"error\":\"Prompt 建议生成或读取失败，请重试（需先部署数据库迁移）\"}"
+  },
+  {
+    "taskId": 4,
+    "status": 502,
+    "body": "{\"error\":\"Prompt 建议生成或读取失败，请重试（需先部署数据库迁移）\"}"
+  },
+  {
+    "taskId": 5,
+    "status": 502,
+    "body": "{\"error\":\"Prompt 建议生成或读取失败，请重试（需先部署数据库迁移）\"}"
+  },
+  {
+    "taskId": 6,
+    "status": 502,
+    "body": "{\"error\":\"Prompt 建议生成或读取失败，请重试（需先部署数据库迁移）\"}"
+  }
+]

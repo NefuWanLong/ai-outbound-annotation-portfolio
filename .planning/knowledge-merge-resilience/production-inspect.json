@@ -1,0 +1,140 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "title": "51个案例标注"
+    }
+  ],
+  "allTasks": [
+    {
+      "id": 1,
+      "title": "51个案例标注"
+    },
+    {
+      "id": 2,
+      "title": "1116～1120标注"
+    },
+    {
+      "id": 3,
+      "title": "1123～1127标注"
+    },
+    {
+      "id": 4,
+      "title": "【TTS】1124～1128标注"
+    },
+    {
+      "id": 5,
+      "title": "【TTS】1202～1204标注"
+    },
+    {
+      "id": 6,
+      "title": "【AI预标注】1209～1214"
+    }
+  ],
+  "extractions": [
+    {
+      "id": "f6f50e07-68f5-4b0d-8bb0-9804f62c2e6a",
+      "task_id": "1",
+      "status": "failed",
+      "error": "AI 提炼失败（网关、超时或引用校验未通过），可明确重试；已完成批次保留",
+      "model": "gpt-6.1-sol",
+      "snapshot_count": 85,
+      "batch_count": 33,
+      "partial_batch_count": 33,
+      "partial_group_count": "78",
+      "has_result": false,
+      "ingestion_status": "pending",
+      "ingestion_error": null,
+      "error_len": 36,
+      "created_at": "2026-12-14T10:18:28.314Z",
+      "updated_at": "2026-12-14T10:38:24.269Z",
+      "created_by": "wanlongbj"
+    }
+  ],
+  "targetExtractionId": "f6f50e07-68f5-4b0d-8bb0-9804f62c2e6a",
+  "partialGroupCount": 78,
+  "legacyGlobalMergeChars": 18338,
+  "projectionChars": 18304,
+  "snapshotChars": 1098145,
+  "snapshotIds": 85,
+  "errorVerbatim": "AI 提炼失败（网关、超时或引用校验未通过），可明确重试；已完成批次保留",
+  "partialCoveredSourceIds": 85,
+  "snapshotMinusPartials": 0,
+  "groupsPerBatch": [
+    3,
+    1,
+    2,
+    1,
+    2,
+    4,
+    2,
+    3,
+    4,
+    2,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    2,
+    1,
+    1,
+    2,
+    3,
+    3,
+    4,
+    3,
+    1,
+    2,
+    3,
+    3,
+    2,
+    1
+  ],
+  "ruleDistribution": {
+    "20｜品牌知识错误": 8,
+    "08｜未针对家长的问题进行有效回应": 7,
+    "07｜操作进度未对齐/过早推进": 13,
+    "13｜无效方法重复/故障恢复不当": 11,
+    "10｜说明与指引不清晰/不完整": 8,
+    "19｜自身身份前后不一致": 1,
+    "其他": 8,
+    "05｜死循环": 8,
+    "06｜家长提问后答非所问": 10,
+    "16｜应暂停、转接或结束时，仍继续推进": 11,
+    "22｜读出思考过程": 3,
+    "09｜操作故障定位不足": 5,
+    "客观知识错误": 1,
+    "用户纠正地址后仍说错": 1,
+    "链路切换异常": 1,
+    "提前挂断": 1
+  },
+  "knowledgeEntries": {
+    "total": 29,
+    "human_rows": 29,
+    "ai_rows": 0,
+    "enabled_rows": 29
+  },
+  "humanRowsHash": {
+    "hash": "683c513906194bd5bd769b044959c68e"
+  },
+  "knowledgeProcessing": {
+    "count": 0
+  },
+  "knowledgeSources": {
+    "count": 0
+  },
+  "knowledgeTriggers": [
+    {
+      "tgname": "knowledge_guard",
+      "def": "CREATE TRIGGER knowledge_guard BEFORE DELETE OR UPDATE ON public.vbe44tzkgsjg_knowledge_entries FOR EACH ROW EXECUTE FUNCTION vbe44tzkgsjg_knowledge_guard()"
+    }
+  ],
+  "mergeStepsTable": {
+    "exists": false
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "at": "2026-12-14T11:31:43.933Z",
+  "checked": 31,
+  "identical": [
+    "vbe44tzkgsjg_ai_batch_cases",
+    "vbe44tzkgsjg_ai_batch_human_turns",
+    "vbe44tzkgsjg_ai_batches",
+    "vbe44tzkgsjg_ai_suggestion_snapshots",
+    "vbe44tzkgsjg_bak_comment_linkswitch_1203",
+    "vbe44tzkgsjg_custom_tags",
+    "vbe44tzkgsjg_evalset_items",
+    "vbe44tzkgsjg_evalsets",
+    "vbe44tzkgsjg_knowledge",
+    "vbe44tzkgsjg_knowledge_checkpoints",
+    "vbe44tzkgsjg_knowledge_entries",
+    "vbe44tzkgsjg_knowledge_jobs",
+    "vbe44tzkgsjg_knowledge_logs",
+    "vbe44tzkgsjg_knowledge_processing",
+    "vbe44tzkgsjg_knowledge_revisions",
+    "vbe44tzkgsjg_knowledge_snapshots",
+    "vbe44tzkgsjg_knowledge_sources",
+    "vbe44tzkgsjg_knowledge_state",
+    "vbe44tzkgsjg_label_reviews",
+    "vbe44tzkgsjg_labels",
+    "vbe44tzkgsjg_members",
+    "vbe44tzkgsjg_prompt_optimizations",
+    "vbe44tzkgsjg_review_prompt_suggestions",
+    "vbe44tzkgsjg_sessions",
+    "vbe44tzkgsjg_settings",
+    "vbe44tzkgsjg_task_items",
+    "vbe44tzkgsjg_tasks",
+    "vbe44tzkgsjg_turns"
+  ],
+  "changed": [
+    {
+      "table": "vbe44tzkgsjg_ai_case_context",
+      "countBefore": 19,
+      "countNow": 19,
+      "hashBefore": "21b9b981ae401a62435b246277872b07",
+      "hashNow": "67414cacacce7fbc10ac6fa3fa741f31"
+    },
+    {
+      "table": "vbe44tzkgsjg_ai_labels",
+      "countBefore": 1024,
+      "countNow": 1024,
+      "hashBefore": "e3bb697aa1ed6f736e954b5f6591ccd7",
+      "hashNow": "249b5fd53901df50f0760538d20c1e18"
+    },
+    {
+      "table": "vbe44tzkgsjg_knowledge_extractions",
+      "countBefore": 1,
+      "countNow": 1,
+      "hashBefore": "441f5b7eb01fdbe19acf020f288fc174",
+      "hashNow": "d5c6e411fba378e8482f0869b4eee130"
+    }
+  ],
+  "completedAuditSample": [
+    {
+      "rule_name": "用户纠正身份后仍然出错",
+      "state": "completed",
+      "created_at": "2026-12-14T11:11:37.603Z"
+    },
+    {
+      "rule_name": "提前挂断",
+      "state": "completed",
+      "created_at": "2026-12-14T11:11:37.598Z"
+    },
+    {
+      "rule_name": "不恰当用语",
+      "state": "completed",
+      "created_at": "2026-12-14T11:11:37.594Z"
+    }
+  ],
+  "auditStateDistribution": [
+    {
+      "state": "completed",
+      "count": 24
+    },
+    {
+      "state": "preparing",
+      "count": 72
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-14T11:16:32.188Z",
+  "knowledgeGET": {
+    "status": 200,
+    "success": true,
+    "entries": 29,
+    "firstHasSources": true,
+    "firstHasRevisions": true
+  },
+  "annotatePage": {
+    "status": 200
+  },
+  "aiLabelsGET": {
+    "status": 200,
+    "success": true,
+    "aiLabels": 2,
+    "knowledgeRequests": 24
+  },
+  "aiLabelsGET38": {
+    "status": 200
+  },
+  "auditTableRows": 24,
+  "knowledgeExtractionGET": {
+    "status": 200
+  },
+  "knowledgeReviewGET": {
+    "status": 200,
+    "success": true,
+    "rows": "n/a"
+  },
+  "promptReviewGET": {
+    "status": 200,
+    "hasRecord": true
+  }
+}

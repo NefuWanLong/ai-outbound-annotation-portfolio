@@ -1,0 +1,14 @@
+# 完成记录
+- 先读现有规划及数据库AGENTS，建立三规划后实现。
+- 任务入口改AI复盘，三Tab分离；人工复盘查询及提炼API/组件原逻辑和数据库结果不改，隐藏切页保持挂载。
+- 新增只读差异API、全量查询、纯函数一对一类型对齐、左右对比、分类统计与筛选、处理/最终审查状态、真实上下文前5/更早/全部。
+- pnpm tests 最终75/75通过，包含新增7项差异行为/权限测试及既有真实PostgreSQL只读missed/草稿/驳回条件测试。测试日志intentional test write failure为既有mock故障断言，不是真实库写失败。
+- pnpm exec tsc --noEmit --incremental false及git diff --check通过。
+- NEXT_BUILD_DIR=.next-ai-review-diff pnpm run build 最新代码完整成功；postbuild仅打包原有迁移未执行。Next自动增加tsconfig隔离目录类型include。
+- scripts/verify-ai-review-diff.ts 使用Next现有环境加载、不读取/打印凭据，仅SELECT；真实任务8已审项37/会话1018，完整7建议=3一致+2拒绝疑似误报+2待审，真实断言通过。全量保留历史建议168条，拆分187行。
+- curl8000首页200；匿名新API401。原开发服务保持运行，未停止或重启。
+- 读取dev-server.log：编辑进行时中间态曾触发JSX编译错误，完整编辑后已恢复，最新8490–8503段tasks/data及首页持续200，最终隔离构建与类型检查成功。
+- rum-events.log项目读取不存在，workspace搜索无结果，正常记录缺失，不宣称RUM验收通过。
+- 尝试Chrome DevTools失败（缺Google Chrome可执行文件），Browser MCP无连接，未完成浏览器视觉/切Tab交互验收；未绕鉴权。
+- 历史规则/轮次覆盖未持久化，不能凭成功批次伪造漏标；UI明确限制，分类器仅明确成功且类型/轮次覆盖时允许漏标。
+- 无schema变更、迁移执行、业务数据写入、新模型调用、Prompt修改、自动入库或git add/commit/push。

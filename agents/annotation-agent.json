@@ -1,0 +1,7 @@
+{
+  "id": "annotation-agent",
+  "name": "AI 预标注 Agent",
+  "prompt": "你是专业的对话质量标注专家，负责识别多轮对话中 AI 侧的问题轮次并按规则分类。",
+  "modelId": "sonnet",
+  "allowedTools": []
+}

@@ -1,0 +1,9 @@
+'use client';
+import {useState} from 'react';
+type Revision={version:number;snapshot:{prompt:string};created_by:string;created_at:string;action:string};
+export default function RulePromptHistory({id,name,version,canEdit,onSaved}:{id:number;name:string;version:number;canEdit:boolean;onSaved:()=>void}){
+ const [rows,setRows]=useState<Revision[]>([]),[message,setMessage]=useState(''),[target,setTarget]=useState<number|null>(null);
+ async function load(){try{const r=await fetch(`/api/custom-tags?history=${id}`);const d=await r.json();if(!r.ok)throw Error(d.error);setRows(d.history);}catch(e){setMessage(String(e));}}
+ async function rollback(){try{const r=await fetch('/api/custom-tags',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,version,rollbackVersion:target})});const d=await r.json();if(!r.ok)throw Error(d.error);setMessage('已创建新规则版本');onSaved();await load();}catch(e){setMessage(String(e));}finally{setTarget(null);}}
+ return <details className="mt-2 text-xs"><summary onClick={()=>void load()}>规则Prompt历史 · v{version}</summary>{rows.length===0&&<p>暂无修改记录；首次修改时记录原始版本。</p>}{rows.map(r=><div key={r.version} className="my-2 border-t pt-2"><p>v{r.version} · {r.action} · {r.created_by} · {r.created_at}</p><pre className="whitespace-pre-wrap break-words">{r.snapshot.prompt||'（空Prompt）'}</pre>{canEdit&&<button onClick={()=>setTarget(r.version)}>回滚此Prompt为新版本</button>}</div>)}<p role="status">{message}</p>{target!==null&&<div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4"><div className="rounded bg-white p-5"><p>回滚「{name}」Prompt到v{target}？名称、启停、说明和层级不变，将创建新版本。</p><button onClick={()=>void rollback()}>确认回滚</button><button onClick={()=>setTarget(null)}>取消</button></div></div>}</details>;
+}

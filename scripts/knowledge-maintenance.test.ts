@@ -1,0 +1,16 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {chooseOutcome,validateRelations,semanticMatch} from '../lib/knowledge-maintenance';
+const ai={id:1,ai_owned:true,human_protected:false,enabled:true};
+test('new knowledge',()=>assert.equal(chooseOutcome([],[]).outcome,'new'));
+for(const [relation,outcome] of [['similar','updated'],['duplicate','duplicate'],['conflict','conflict']] as const)test(outcome,()=>assert.equal(chooseOutcome([{id:1,relation}],[ai]).outcome,outcome));
+test('human edit protects before duplicate',()=>assert.equal(chooseOutcome([{id:1,relation:'duplicate'}],[{...ai,human_protected:true}]).outcome,'protected'));
+test('hidden AI never re-enabled',()=>assert.equal(chooseOutcome([{id:1,relation:'similar'}],[{...ai,enabled:false}]).outcome,'protected'));
+test('legacy owner never claimed',()=>assert.equal(chooseOutcome([{id:1,relation:'similar'}],[{...ai,ai_owned:false}]).outcome,'protected'));
+test('missing candidates rejected',()=>assert.throws(()=>validateRelations([{id:1,relation:'unrelated'}],[1,2])));
+test('duplicate candidates rejected',()=>assert.throws(()=>validateRelations([{id:1,relation:'similar'},{id:1,relation:'similar'}],[1,2])));
+test('unknown relations rejected',()=>assert.throws(()=>validateRelations([{id:1,relation:'guess'}],[1])));
+test('invalid JSON shape and forged candidate rejected',()=>{assert.throws(()=>validateRelations(null,[1]));assert.throws(()=>validateRelations([{id:2,relation:'duplicate'}],[1]));});
+test('multiple related knowledge conservatively conflicts',()=>assert.equal(chooseOutcome([{id:1,relation:'similar'},{id:2,relation:'duplicate'}],[ai,{...ai,id:2}]).outcome,'conflict'));
+test('protected candidate wins over AI conflict',()=>assert.equal(chooseOutcome([{id:1,relation:'conflict'},{id:2,relation:'similar'}],[ai,{...ai,id:2,human_protected:true}]).outcome,'protected'));
+test('oversized full candidate fails before any gateway call',async()=>assert.rejects(semanticMatch({text:'x'.repeat(71000)},[{id:1}]),/safe window/));

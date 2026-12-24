@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-14T11:06:10.081Z",
+  "migration": "20261217000000_reconcile_annotation_requests.sql",
+  "beforeTableCount": 31,
+  "transaction": "committed",
+  "afterTableCount": 32,
+  "preexistingTablesChanged": [],
+  "newTables": [
+    "vbe44tzkgsjg_knowledge_annotation_requests"
+  ],
+  "newTableCounts": {
+    "vbe44tzkgsjg_knowledge_annotation_requests": 0
+  },
+  "idempotentRerunSafe": true
+}

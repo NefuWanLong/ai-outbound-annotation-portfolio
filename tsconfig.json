@@ -1,0 +1,62 @@
+{
+  "compilerOptions": {
+    "target": "es2017",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "./*"
+      ]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    ".next-verify/types/**/*.ts",
+    ".next-verify/dev/types/**/*.ts",
+    ".next-review-fix/types/**/*.ts",
+    ".next-review-fix/dev/types/**/*.ts",
+    ".next-ai-review-diff/types/**/*.ts",
+    ".next-ai-review-diff/dev/types/**/*.ts",
+    ".next-ai-review-by-rule/types/**/*.ts",
+    ".next-ai-review-by-rule/dev/types/**/*.ts",
+    ".next-maintenance-build/types/**/*.ts",
+    ".next-maintenance-build/dev/types/**/*.ts",
+    ".next-ingestion-build/types/**/*.ts",
+    ".next-ingestion-build/dev/types/**/*.ts",
+    ".next-knowledge-preannotation-build/types/**/*.ts",
+    ".next-knowledge-preannotation-build/dev/types/**/*.ts",
+    ".next-prompt-production-repair/types/**/*.ts",
+    ".next-prompt-production-repair/dev/types/**/*.ts",
+    ".next-migration-audit/types/**/*.ts",
+    ".next-migration-audit/dev/types/**/*.ts",
+    ".next-761-verify/types/**/*.ts",
+    ".next-761-verify/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}
