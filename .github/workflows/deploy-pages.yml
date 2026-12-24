@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - run: corepack enable
+      - run: npm install --global pnpm@10
       - run: pnpm install --frozen-lockfile
       - run: node scripts/build-github-pages.mjs
       - uses: actions/upload-pages-artifact@v3
