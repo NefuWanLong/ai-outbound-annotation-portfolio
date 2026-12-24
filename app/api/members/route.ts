@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { isLocalMockMode } from '@/lib/mock-data';
 import { query, execute, TABLES } from '@/lib/db';
 import type { Member } from '@/lib/types';
 
@@ -6,6 +7,9 @@ export const runtime = 'nodejs';
 
 // 成员列表（首次调用自动 seed 默认管理员；成员身份由 LDAP 登录自动创建）
 export async function GET() {
+  if (isLocalMockMode()) {
+    return NextResponse.json({ success: true, members: [{ id: 1, name: 'wanlongbj', role: 'admin' }] });
+  }
   try {
     let members = await query<Member>(
       `SELECT id, name, role FROM ${TABLES.members} ORDER BY id ASC`
@@ -32,6 +36,10 @@ export async function GET() {
 
 // 新增成员（仅管理员角色；name 传 LDAP 账号）
 export async function POST(request: Request) {
+  if (isLocalMockMode()) {
+    const body = (await request.json().catch(() => ({}))) as { name?: string };
+    return NextResponse.json({ success: true, member: { id: 1, name: body.name?.trim() || 'wanlongbj', role: 'admin' } });
+  }
   try {
     const body = (await request.json()) as { name?: string };
     const name = (body.name ?? '').trim();

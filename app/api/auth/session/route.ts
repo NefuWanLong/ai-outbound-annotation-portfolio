@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { isLocalMockMode } from '@/lib/mock-data';
 import { query, TABLES } from '@/lib/db';
 import {
   createSessionToken,
@@ -84,6 +85,9 @@ async function ensureMember(ldap: string): Promise<void> {
 // 线上域名：必须持有公司 SSO 登录态（LDAP 认证），否则 401
 // 预览/本地：拿不到公司登录态时允许 body.account 手动指定（开发兜底）
 export async function POST(request: Request) {
+  if (isLocalMockMode()) {
+    return NextResponse.json({ success: true, user: { ldap: 'wanlongbj' }, source: 'offline' });
+  }
   try {
     const prod = isProdHost(request);
     let ldap = await ldapFromSso(request);
@@ -137,6 +141,9 @@ export async function POST(request: Request) {
 
 // GET /api/auth/session — 查询当前会话（页面身份识别走这里，不再依赖 localStorage）
 export async function GET(request: Request) {
+  if (isLocalMockMode()) {
+    return NextResponse.json({ success: true, user: { ldap: 'wanlongbj' }, role: 'admin' });
+  }
   const ldap = sessionLdapFromRequest(request);
   if (!ldap) {
     return NextResponse.json({ success: false, error: '未登录' }, { status: 401 });
@@ -146,6 +153,7 @@ export async function GET(request: Request) {
 
 // DELETE /api/auth/session — 退出登录
 export async function DELETE(request: Request) {
+  if (isLocalMockMode()) return NextResponse.json({ success: true });
   const res = NextResponse.json({ success: true });
   const proto = request.headers.get('x-forwarded-proto') ?? 'http';
   res.headers.set(
