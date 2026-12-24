@@ -51,6 +51,29 @@ function responseFor(input: RequestInfo | URL, init?: RequestInit): Response | n
     if (parts[3] === 'transcript') return json({ success: true, turns: [{ turnIndex: 1, role: 'assistant', text: '您好，请问您是孩子的家长吗？', flags: [], waitMs: 1500, startSec: 0 }, { turnIndex: 2, role: 'user', text: '价格是多少？', flags: [], waitMs: 5000, startSec: 8 }, { turnIndex: 3, role: 'assistant', text: '我们课程内容很丰富，您可以先了解一下。', flags: [], waitMs: 1500, startSec: 16 }], audio: null });
     return json({ success: true, session: staticSessions.find((x) => x.id === id) ?? staticSessions[0] });
   }
+  if (parts[0] === 'api' && parts[1] === 'task-items' && /^\d+$/.test(parts[2] ?? '')) {
+    const itemId = Number(parts[2]);
+    const sessionId = ((itemId - 1) % staticSessions.length) + 1;
+    const session = staticSessions[sessionId - 1];
+    const sample = staticEvalsetSamples.find((x) => x.sessionId === sessionId) ?? staticEvalsetSamples[0];
+    const turns = [
+      { turnIndex: 1, role: 'assistant', text: '您好，请问您是孩子的家长吗？', flags: [], waitMs: 1500, startSec: 0 },
+      { turnIndex: 2, role: 'user', text: '嗯，我现在不太方便，价格是多少？', flags: [], waitMs: 5000, startSec: 8 },
+      { turnIndex: 3, role: 'assistant', text: '我们课程内容很丰富，您可以先了解一下。', flags: [], waitMs: 1500, startSec: 16 },
+      { turnIndex: 4, role: 'user', text: '我问的是具体价格。', flags: [], waitMs: 5000, startSec: 25 },
+      { turnIndex: 5, role: 'assistant', text: '好的，我再给您介绍一下课程内容。', flags: [], waitMs: 1500, startSec: 33 },
+    ];
+    const item = {
+      id: itemId, taskId: sessionId, sessionId, assignee: 'wanlongbj', status: 'in_progress', rejectNote: null,
+      taskTitle: 'AI外呼质量回归测试', deadline: '2026-12-31', needsReview: true,
+      userId: session.userId, userPrompt: session.userPrompt, robotId: session.robotId,
+      leadsSource: session.leadsSource, callTime: session.callTime, durationSec: session.durationSec,
+      recordUrl: null, audioUrl: null, audioName: null,
+    };
+    if (parts[3] === 'labels') return json({ success: true, item, turns, labels: [{ id: itemId * 10, turnIndex: sample.turnIndex, speaker: 'assistant', problemTypes: sample.problemTypes, severity: sample.severity, comment: sample.comment, expectedBehavior: sample.expectedBehavior, contextRange: { start: Math.max(1, sample.turnIndex - 1), end: sample.turnIndex } }] });
+    if (parts[3] === 'ai-labels') return json({ success: true, aiLabels: [{ turnIndex: sample.turnIndex, speaker: 'assistant', problemTypes: sample.problemTypes, severity: sample.severity, comment: sample.comment, expectedBehavior: sample.expectedBehavior }] });
+    return json({ success: true, item, turns });
+  }
   if (path === '/api/tasks') return json({ success: true, total: staticTasks.length, page: 1, pageSize: 20, tasks: staticTasks });
   if (path === '/api/task-items') return json({ success: true, items: staticAiQueue });
   if (path === '/api/ai-queue') return json({ success: true, items: staticAiQueue });
