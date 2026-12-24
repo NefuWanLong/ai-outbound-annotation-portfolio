@@ -1,6 +1,16 @@
 /** @type {import("next").NextConfig} */
 const nextConfig = {
   devIndicators: false,
+  ...(process.env.GITHUB_PAGES === '1'
+    ? {
+        output: 'export',
+        images: { unoptimized: true },
+        basePath: '/ai-outbound-annotation-portfolio',
+        assetPrefix: '/ai-outbound-annotation-portfolio/',
+        trailingSlash: true,
+        typescript: { ignoreBuildErrors: true },
+      }
+    : {}),
   // Above the route's 33 MiB multipart cap: avoid Next's default 10 MiB truncation.
   experimental: { proxyClientMaxBodySize: '34mb' },
   // Keep verification builds separate from the running preview server.

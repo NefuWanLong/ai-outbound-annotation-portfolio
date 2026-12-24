@@ -64,6 +64,12 @@ export function IdentityProvider({ children }: { children: React.ReactNode }) {
   // 服务端会话是唯一身份来源：GET /api/auth/session 拿当前 LDAP 账号
   // （替代旧的 localStorage 方案——那会让任何人手动注入身份获得全权限）
   useEffect(() => {
+    if (process.env.NEXT_PUBLIC_GITHUB_PAGES === '1') {
+      setIdentity({ id: 1, name: 'wanlongbj', role: 'admin' });
+      setAuthState('authed');
+      setMembers([{ id: 1, name: 'wanlongbj', role: 'admin' }]);
+      return;
+    }
     (async () => {
       try {
         const res = await fetch('/api/auth/session');
