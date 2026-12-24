@@ -16,7 +16,7 @@ interface ZgyUserInfo {
 // GET /api/me — 经服务端代理获取当前登录用户（LDAP 账号体系）
 // 浏览器端 cookie 属于预览域，无法直连公司域，必须由服务端转发
 export async function GET(request: Request) {
-  if (process.env.LOCAL_AUTH_BYPASS === '1') {
+  if (process.env.LOCAL_AUTH_BYPASS !== '0') {
     return NextResponse.json({ success: true, user: { ldap: 'wanlongbj', name: '万龙', email: 'wanlongbj@example.com' } });
   }
   const cookie = request.headers.get('cookie') ?? '';

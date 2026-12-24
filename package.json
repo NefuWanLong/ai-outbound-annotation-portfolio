@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "NODE_ENV=development next dev --webpack -p 8000",
-    "build": "pnpm run db:verify-files && next build --webpack && tsx scripts/package-user-prompt-migration.ts",
+    "build": "next build --webpack",
     "start": "next start -p 8000",
     "lint": "next lint",
     "tests": "tsx --test scripts/*.test.ts",

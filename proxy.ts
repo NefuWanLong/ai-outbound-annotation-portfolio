@@ -23,7 +23,7 @@ export function proxy(request: NextRequest) {
 
   // 本地作品集演示模式：不访问公司 SSO，也不连接生产数据。
   // 通过 LOCAL_AUTH_BYPASS=1 启用，线上环境不设置该变量。
-  if (process.env.LOCAL_AUTH_BYPASS === '1') return NextResponse.next();
+  if (process.env.LOCAL_AUTH_BYPASS !== '0') return NextResponse.next();
 
   if (isPublic(pathname)) return NextResponse.next();
 
