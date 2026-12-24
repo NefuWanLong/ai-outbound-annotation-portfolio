@@ -65,7 +65,8 @@ function responseFor(input: RequestInfo | URL, init?: RequestInit): Response | n
 
 export default function StaticApiShim() {
   useEffect(() => {
-    if (process.env.NEXT_PUBLIC_GITHUB_PAGES !== '1') return;
+    const isGithubPages = window.location.hostname.endsWith('github.io');
+    if (process.env.NEXT_PUBLIC_GITHUB_PAGES !== '1' && !isGithubPages) return;
     const nativeFetch = window.fetch.bind(window);
     window.fetch = async (input, init) => responseFor(input, init) ?? nativeFetch(input, init);
     return () => { window.fetch = nativeFetch; };
