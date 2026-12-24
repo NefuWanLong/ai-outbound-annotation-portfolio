@@ -3,7 +3,6 @@ import { spawn } from 'node:child_process';
 
 const hiddenPaths = [
   [new URL('../app/api', import.meta.url).pathname, new URL('../.api-disabled-for-static-build', import.meta.url).pathname],
-  [new URL('../app/annotate', import.meta.url).pathname, new URL('../.annotate-disabled-for-static-build', import.meta.url).pathname],
 ];
 const nextBin = new URL('../node_modules/next/dist/bin/next', import.meta.url).pathname;
 let hidden = false;
