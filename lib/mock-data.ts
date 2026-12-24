@@ -1,4 +1,5 @@
-export const isLocalMockMode = () => process.env.NETLIFY === 'true' || process.env.LOCAL_AUTH_BYPASS !== '0';
+// This repository is the standalone offline portfolio build; never require production services.
+export const isLocalMockMode = () => true;
 
 type KnowledgeTemplate = [string, string, 'positive' | 'negative', string, string];
 const knowledgeTemplates: KnowledgeTemplate[] = [

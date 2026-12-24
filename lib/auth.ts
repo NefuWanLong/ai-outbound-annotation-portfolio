@@ -1,3 +1,4 @@
+import { isLocalMockMode } from '@/lib/mock-data';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
 /**
@@ -64,7 +65,7 @@ export function verifySessionToken(token: string | undefined | null): string | n
 
 /** 从 Request（route handler / proxy 均可用）解析会话 LDAP 账号 */
 export function sessionLdapFromRequest(request: Request): string | null {
-  if (process.env.NETLIFY === 'true' || process.env.LOCAL_AUTH_BYPASS !== '0') return 'wanlongbj';
+  if (isLocalMockMode()) return 'wanlongbj';
   const cookieHeader = request.headers.get('cookie') ?? '';
   for (const part of cookieHeader.split(';')) {
     const [k, ...rest] = part.trim().split('=');
