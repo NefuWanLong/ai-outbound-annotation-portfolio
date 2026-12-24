@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { sessionLdapFromRequest } from '@/lib/auth';
+import { isLocalMockMode } from '@/lib/mock-data';
 import type pg from 'pg';
 function transactionQueries(client:pg.PoolClient) {
  const query=async<T extends pg.QueryResultRow=pg.QueryResultRow>(sql:string,params:unknown[]=[]) => (await client.query<T>(sql,params)).rows;
@@ -48,6 +49,11 @@ const SELECT_COLS = `id, name, description, prompt, ai_enabled AS "aiEnabled",
 // GET: 规则（问题类型）列表，含层级、描述与 AI Prompt
 export async function GET(request:Request) {
   if(!sessionLdapFromRequest(request))return NextResponse.json({success:false,error:'请登录'},{status:401});
+  if (isLocalMockMode()) return NextResponse.json({ success: true, tags: [
+    { id: 6, name: '06｜家长提问后答非所问', description: '未回答用户当前问题', prompt: '直接回应用户问题', aiEnabled: true, category: '回答质量', subCategory: '答非所问', version: 3 },
+    { id: 13, name: '13｜无效方法重复/故障恢复不当', description: '重复无效方法或未恢复', prompt: '识别重复与故障恢复', aiEnabled: true, category: '交互质量', subCategory: '重复行为', version: 2 },
+    { id: 16, name: '16｜应暂停、转接或结束时仍继续推进', description: '应停止推进却继续营销', prompt: '识别暂停转接结束场景', aiEnabled: true, category: '流程合规', subCategory: '暂停转接', version: 2 },
+  ], canEdit: true });
   try {
     const ruleId=new URL(request.url).searchParams.get('history');
     if(ruleId){if(!/^\d+$/.test(ruleId))return NextResponse.json({error:'无效规则ID'},{status:400});return NextResponse.json({history:await query('SELECT version,snapshot,action,created_by,created_at FROM vbe44tzkgsjg_rule_versions WHERE rule_id=$1 ORDER BY version DESC',[ruleId])});}
