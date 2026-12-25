@@ -114,7 +114,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
             <NavItem key={n.href} {...n} />
           ))}
           <a
-            href="https://ai-eval.rush.zhenguanyu.com/workbench"
+            href="https://nefuwanlong.github.io/ai-outbound-eval-portfolio/"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-zinc-300 transition hover:bg-white/10 hover:text-white"
